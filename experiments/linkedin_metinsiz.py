@@ -180,7 +180,7 @@ def label_learning(ax):
     ax.tick_params(**TICK)
     ax.spines["left"].set_visible(True); ax.spines["left"].set_color(THEME["edge"])
     ax.set_xlabel("iterasyon", **TEXT)
-    ax.set_ylabel("compliance c [N·mm]  (log)", **TEXT)
+    ax.set_ylabel("compliance c [N·mm], log  (düşük = daha rijit)", **TEXT)
     legend(ax, [Line2D([], [], color=THEME["bar"]["cfrp"], lw=1.6, label="CFRP (3 tohum)"),
                 Line2D([], [], color=THEME["bar"]["gfrp"], lw=1.6, label="GFRP (3 tohum)"),
                 Line2D([], [], color="#8b949e", lw=1.0, ls=(0, (4, 4)), label="sabit 0° referansı")],
@@ -253,8 +253,11 @@ if __name__ == "__main__":
         draw_design(axes[-1], run, mat)
     axes.append(fig.add_axes([*cells[3], pw, ph]))
     draw_stress(axes[-1], tw)
+    titles = ("CFRP: fiberler sabit 0°", "CFRP: fiber yönü optimize", "GFRP: fiber yönü optimize",
+              "CFRP, Tsai-Wu kısıtlı tasarım: hasar indeksi")
     for i, ax in enumerate(axes):
         label_design(ax, xlabel=i >= 2, ylabel=i % 2 == 0)
+        ax.set_title(titles[i], color=TEXT["color"], fontsize=9.5, pad=6)
     sm = plt.cm.ScalarMappable(cmap=THEME["stress"], norm=plt.Normalize(0, axes[3].images[0].get_clim()[1]))
     cb = fig.colorbar(sm, cax=fig.add_axes([0.895, 0.08, 0.012, ph]))
     style_colorbar(cb, "Tsai-Wu S = 1/R")

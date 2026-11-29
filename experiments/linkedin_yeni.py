@@ -71,7 +71,7 @@ def generalization(k, labeled):
         ax.tick_params(**TICK)
         ax.spines["left"].set_visible(True); ax.spines["left"].set_color(THEME["edge"])
         ax.set_xlabel("yük açısı φ  (0° = aşağı)", **TEXT)
-        ax.set_ylabel("compliance c [N·mm]", **TEXT)
+        ax.set_ylabel("compliance c [N·mm]  (düşük = daha rijit)", **TEXT)
         legend(ax, [Line2D([], [], color=REF, lw=1.2, marker="o", ms=4, label="her açı için ayrı optimizasyon"),
                     Line2D([], [], color=THEME["bar"]["cfrp"], ls="", marker="o", ms=7, label="tek ağ, eğitim açısı"),
                     Line2D([], [], color=THEME["bar"]["gfrp"], ls="", marker="*", ms=12,
@@ -100,11 +100,12 @@ def unseen_designs(k, labeled):
         ax.annotate("", xy=(x0 + 16 * f[0], y0 + 16 * f[1]), xytext=(x0, y0), annotation_clip=False,
                     arrowprops=dict(arrowstyle="-|>", color=THEME["bar"]["gfrp"], lw=2.0, mutation_scale=14))
         ax.set_xlim(-1, 118)
-        ax.set_ylim(-1 - 18 * (f[1] < 0), 101)
         if labeled:
             label_design(ax, xlabel=True, ylabel=i == 0)
-            ax.set_title(f"φ = {phi:g}°", **TEXT)
-    save(fig, "gorulmemis_acilar" + ("_eksenli" if labeled else "") + ".png")
+            ax.set_title(f"φ = {phi:g}° (eğitimde görülmedi)", **TEXT)
+    fig.savefig(OUT / ("gorulmemis_acilar" + ("_eksenli" if labeled else "") + ".png"), dpi=300,
+                facecolor=THEME["bg"])
+    plt.close(fig)
     return phis
 
 
