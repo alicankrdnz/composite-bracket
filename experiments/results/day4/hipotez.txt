@@ -1,0 +1,2 @@
+cfrp: E1/E2 = 17.57   c(fixed0)/c(sürekli) = 6.907   c(qi)/c(sürekli) = 1.758   c(discrete)/c(sürekli) = 0.970
+gfrp: E1/E2 = 4.67   c(fixed0)/c(sürekli) = 2.814   c(qi)/c(sürekli) = 1.637   c(discrete)/c(sürekli) = 0.910

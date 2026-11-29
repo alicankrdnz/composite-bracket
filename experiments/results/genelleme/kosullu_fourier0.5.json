@@ -1,0 +1,55 @@
+{
+ "sure_s": 1154.6618478999999,
+ "iter": 600,
+ "satirlar": [
+  {
+   "phi_deg": -45.0,
+   "kume": "egitim",
+   "c_keskin": 49.63404032002425,
+   "M_keskin/M*": 0.9998046874999998,
+   "hizalanma_deg": 0.901309296739558
+  },
+  {
+   "phi_deg": -30.0,
+   "kume": "test",
+   "c_keskin": 99.08497333262402,
+   "M_keskin/M*": 0.9998046874999998,
+   "hizalanma_deg": 9.224340210801289
+  },
+  {
+   "phi_deg": -15.0,
+   "kume": "egitim",
+   "c_keskin": 65.36379039154184,
+   "M_keskin/M*": 0.9976562499999998,
+   "hizalanma_deg": 0.8626834875007474
+  },
+  {
+   "phi_deg": 0.0,
+   "kume": "test",
+   "c_keskin": 124.18583377579515,
+   "M_keskin/M*": 0.9982421874999998,
+   "hizalanma_deg": 9.697184313419772
+  },
+  {
+   "phi_deg": 15.0,
+   "kume": "egitim",
+   "c_keskin": 55.78733901228009,
+   "M_keskin/M*": 0.9996093749999998,
+   "hizalanma_deg": 0.8657845857801988
+  },
+  {
+   "phi_deg": 30.0,
+   "kume": "test",
+   "c_keskin": 90.48009445846097,
+   "M_keskin/M*": 0.9974609374999998,
+   "hizalanma_deg": 9.470254373793683
+  },
+  {
+   "phi_deg": 45.0,
+   "kume": "egitim",
+   "c_keskin": 33.09911448506468,
+   "M_keskin/M*": 1.0019531249999998,
+   "hizalanma_deg": 1.0600698654445113
+  }
+ ]
+}

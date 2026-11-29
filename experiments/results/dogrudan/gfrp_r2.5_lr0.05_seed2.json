@@ -1,0 +1,19 @@
+{
+ "malzeme": "gfrp",
+ "mod": "continuous",
+ "iter": 400,
+ "sure_s": 209.0,
+ "c_gri": 281.555127200161,
+ "c_keskin": 222.1981071773082,
+ "M*_g": 1.0176000000000003,
+ "M_keskin/M*": 1.0224056603773581,
+ "V*/V_dolu": 0.17666666666666672,
+ "grilik": 0.11498444528861917,
+ "aci_grilik": 0.0,
+ "bosluk_orani": 0.44640625,
+ "hizalanma_deg": 1.4097895775108462,
+ "parametrizasyon": "dogrudan",
+ "r_mm": 2.5,
+ "lr": 0.05,
+ "seed": 2
+}

@@ -1,0 +1,608 @@
+{
+ "dogrudan_lr_pilot": {
+  "0.02": 49.709991511441444,
+  "0.05": 46.78007843005253,
+  "0.1": 46.90950148208178
+ },
+ "dogrudan_lr": 0.05,
+ "nn_ve_dogrudan": {
+  "nn_cfrp": {
+   "c": [
+    61.08508798994653,
+    52.3304354528755,
+    66.50289245621
+   ],
+   "c_min": 52.3304354528755,
+   "c_medyan": 61.08508798994653,
+   "c_max": 66.50289245621,
+   "tohum_yayilimi_max_bolu_min": 1.2708262769205707,
+   "c_kutle_esit": [
+    61.19511222530974,
+    52.335994795180184,
+    66.49945060459345
+   ],
+   "c_kutle_esit_medyan": 61.19511222530974,
+   "kutle_esit_esik": [
+    0.5713678959850723,
+    0.5754185006365045,
+    0.49716056933320824
+   ],
+   "M_keskin_bolu_Myildiz": [
+    1.0025390625,
+    1.0003906249999999,
+    0.9996093749999998
+   ],
+   "grilik": [
+    0.010269946462135224,
+    0.0059549420279983445,
+    0.015689563226645005
+   ],
+   "hizalanma_deg": [
+    0.5348931949146332,
+    0.7636817279589345,
+    0.652326843658725
+   ],
+   "fiber_puruzluluk_deg": [
+    3.910768603969933,
+    4.161769075353638,
+    4.329749039440647
+   ],
+   "ada_payi": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bosluk_bolgesi": [
+    10,
+    12,
+    7
+   ],
+   "parametre_sayisi": 17356,
+   "sure_s": [
+    234.1,
+    268.4,
+    258.9
+   ],
+   "gri_keskin_fark": [
+    -0.006925734412437512,
+    -0.003641397795956131,
+    -0.0057190116549087535
+   ]
+  },
+  "nn_gfrp": {
+   "c": [
+    280.51970628841076,
+    250.5352837826631,
+    231.58109674494847
+   ],
+   "c_min": 231.58109674494847,
+   "c_medyan": 250.5352837826631,
+   "c_max": 280.51970628841076,
+   "tohum_yayilimi_max_bolu_min": 1.2113238525567602,
+   "c_kutle_esit": [
+    280.61698830024636,
+    250.69120021804878,
+    231.92412564328114
+   ],
+   "c_kutle_esit_medyan": 250.69120021804878,
+   "kutle_esit_esik": [
+    0.6713762557109296,
+    0.7049304197698845,
+    0.6790096018705709
+   ],
+   "M_keskin_bolu_Myildiz": [
+    1.0005159198113205,
+    1.0011792452830186,
+    1.002727004716981
+   ],
+   "grilik": [
+    0.0024399104932812513,
+    0.0028971755138551564,
+    0.0051701890701653565
+   ],
+   "hizalanma_deg": [
+    0.6226944274002966,
+    0.8750191338814547,
+    1.0515356496361508
+   ],
+   "fiber_puruzluluk_deg": [
+    3.4397943250159635,
+    3.8884930946096046,
+    4.805232219547741
+   ],
+   "ada_payi": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bosluk_bolgesi": [
+    8,
+    17,
+    14
+   ],
+   "parametre_sayisi": 17356,
+   "sure_s": [
+    359.0,
+    364.2,
+    339.8
+   ],
+   "gri_keskin_fark": [
+    -0.0015051969731150173,
+    -0.0018535172351025794,
+    -0.004089290098096693
+   ]
+  },
+  "dogrudan_cfrp": {
+   "c": [
+    46.780078430050295,
+    45.23849772680687,
+    45.63458232937131
+   ],
+   "c_min": 45.23849772680687,
+   "c_medyan": 45.63458232937131,
+   "c_max": 46.780078430050295,
+   "tohum_yayilimi_max_bolu_min": 1.0340767439394862,
+   "c_kutle_esit": [
+    47.21736961482149,
+    45.46611576817918,
+    45.971436084365926
+   ],
+   "c_kutle_esit_medyan": 45.971436084365926,
+   "kutle_esit_esik": [
+    0.5219793501069019,
+    0.5141275354320842,
+    0.5124788200821384
+   ],
+   "M_keskin_bolu_Myildiz": [
+    1.0111328124999996,
+    1.0066406249999997,
+    1.0091796874999999
+   ],
+   "grilik": [
+    0.14190994650676875,
+    0.14139557726533883,
+    0.14729845978558812
+   ],
+   "hizalanma_deg": [
+    0.8314383677125066,
+    0.8083750239626212,
+    0.7760431563305236
+   ],
+   "fiber_puruzluluk_deg": [
+    7.152101103253618,
+    6.519098296378131,
+    6.003927783817642
+   ],
+   "ada_payi": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bosluk_bolgesi": [
+    15,
+    14,
+    18
+   ],
+   "parametre_sayisi": 120000,
+   "sure_s": [
+    185.5,
+    212.4,
+    214.0
+   ],
+   "gri_keskin_fark": [
+    -0.19705051433853696,
+    -0.2002401641739425,
+    -0.2015489274588568
+   ]
+  },
+  "dogrudan_gfrp": {
+   "c": [
+    226.99652772730423,
+    222.201269295691,
+    222.19810717728882
+   ],
+   "c_min": 222.19810717728882,
+   "c_medyan": 222.201269295691,
+   "c_max": 226.99652772730423,
+   "tohum_yayilimi_max_bolu_min": 1.021595235940452,
+   "c_kutle_esit": [
+    232.41408611837826,
+    225.64946508291303,
+    226.59003404067033
+   ],
+   "c_kutle_esit_medyan": 226.59003404067033,
+   "kutle_esit_esik": [
+    0.5604809510909163,
+    0.5399841633651832,
+    0.5510762968208828
+   ],
+   "M_keskin_bolu_Myildiz": [
+    1.0252800707547167,
+    1.015772405660377,
+    1.0224056603773581
+   ],
+   "grilik": [
+    0.11551488297203912,
+    0.11137672658086821,
+    0.11498444528861917
+   ],
+   "hizalanma_deg": [
+    2.009245663976388,
+    1.58101642485991,
+    1.4097895775108462
+   ],
+   "fiber_puruzluluk_deg": [
+    6.755229194423027,
+    5.3842255390451115,
+    5.288053296619979
+   ],
+   "ada_payi": [
+    0.0,
+    0.0,
+    0.0005644933672029895
+   ],
+   "bosluk_bolgesi": [
+    16,
+    14,
+    15
+   ],
+   "parametre_sayisi": 120000,
+   "sure_s": [
+    210.3,
+    213.1,
+    209.0
+   ],
+   "gri_keskin_fark": [
+    -0.2136477522285963,
+    -0.20162833867491015,
+    -0.2108184660429045
+   ]
+  }
+ },
+ "genelleme": {
+  "surumler": {
+   "kosullu": {
+    "satirlar": [
+     {
+      "phi_deg": -45.0,
+      "kume": "egitim",
+      "c_bireysel": 36.09490690460162,
+      "c_kosullu": 55.769970339137785,
+      "kosullu_bolu_bireysel": 1.545092510877978,
+      "hizalanma_kosullu_deg": 1.9860496792790998,
+      "rho_farki_phi0_tasarimina_gore": 0.0093,
+      "c_phi0_tasarimi": 57.62009934635137
+     },
+     {
+      "phi_deg": -30.0,
+      "kume": "test",
+      "c_bireysel": 65.08803378979223,
+      "c_kosullu": 64.99476304486917,
+      "kosullu_bolu_bireysel": 0.9985670062607163,
+      "hizalanma_kosullu_deg": 1.5372809576918829,
+      "rho_farki_phi0_tasarimina_gore": 0.0072,
+      "c_phi0_tasarimi": 65.9652676351682,
+      "c_komsu_tasarim": 63.07167894162225,
+      "komsu_bolu_bireysel": 0.9690211129332623
+     },
+     {
+      "phi_deg": -15.0,
+      "kume": "egitim",
+      "c_bireysel": 65.36065107419049,
+      "c_kosullu": 68.9484078020442,
+      "kosullu_bolu_bireysel": 1.0548916920025977,
+      "hizalanma_kosullu_deg": 1.4364728880363187,
+      "rho_farki_phi0_tasarimina_gore": 0.0035,
+      "c_phi0_tasarimi": 69.12615789595534
+     },
+     {
+      "phi_deg": 0.0,
+      "kume": "test",
+      "c_bireysel": 62.42433054336576,
+      "c_kosullu": 66.25581213597464,
+      "kosullu_bolu_bireysel": 1.0613780165403164,
+      "hizalanma_kosullu_deg": 1.480867069704164,
+      "rho_farki_phi0_tasarimina_gore": 0.0,
+      "c_phi0_tasarimi": 66.25581213597144,
+      "c_komsu_tasarim": 65.80285874794876,
+      "komsu_bolu_bireysel": 1.0541219773632327
+     },
+     {
+      "phi_deg": 15.0,
+      "kume": "egitim",
+      "c_bireysel": 53.92356071240462,
+      "c_kosullu": 57.628260979441464,
+      "kosullu_bolu_bireysel": 1.0687028122418594,
+      "hizalanma_kosullu_deg": 1.6775161611294798,
+      "rho_farki_phi0_tasarimina_gore": 0.0022,
+      "c_phi0_tasarimi": 58.12333718360235
+     },
+     {
+      "phi_deg": 30.0,
+      "kume": "test",
+      "c_bireysel": 41.42866384965916,
+      "c_kosullu": 45.70348614355182,
+      "kosullu_bolu_bireysel": 1.1031851355236943,
+      "hizalanma_kosullu_deg": 2.1898368512355555,
+      "rho_farki_phi0_tasarimina_gore": 0.0044,
+      "c_phi0_tasarimi": 46.90782313480153,
+      "c_komsu_tasarim": 47.784667627006456,
+      "komsu_bolu_bireysel": 1.1534204385739462
+     },
+     {
+      "phi_deg": 45.0,
+      "kume": "egitim",
+      "c_bireysel": 30.240301364151897,
+      "c_kosullu": 33.83610089404306,
+      "kosullu_bolu_bireysel": 1.1189075296105935,
+      "hizalanma_kosullu_deg": 3.2916842094924164,
+      "rho_farki_phi0_tasarimina_gore": 0.0059,
+      "c_phi0_tasarimi": 35.61445792164527
+     }
+    ],
+    "sure_s": 1321.3170277,
+    "egitim_kaybi_son20": 0.2814444818551937,
+    "cond_sigma": null
+   },
+   "kosullu_fourier0.25": {
+    "satirlar": [
+     {
+      "phi_deg": -45.0,
+      "kume": "egitim",
+      "c_bireysel": 36.09490690460162,
+      "c_kosullu": 48.615987964629475,
+      "kosullu_bolu_bireysel": 1.3468932914308633,
+      "hizalanma_kosullu_deg": 0.7909332919055562,
+      "rho_farki_phi0_tasarimina_gore": 0.2063,
+      "c_phi0_tasarimi": 83.7632939719706
+     },
+     {
+      "phi_deg": -30.0,
+      "kume": "test",
+      "c_bireysel": 65.08803378979223,
+      "c_kosullu": 65.2155076323699,
+      "kosullu_bolu_bireysel": 1.00195848353615,
+      "hizalanma_kosullu_deg": 2.313438747692386,
+      "rho_farki_phi0_tasarimina_gore": 0.1441,
+      "c_phi0_tasarimi": 78.50424881346352,
+      "c_komsu_tasarim": 63.07167894162225,
+      "komsu_bolu_bireysel": 0.9690211129332623
+     },
+     {
+      "phi_deg": -15.0,
+      "kume": "egitim",
+      "c_bireysel": 65.36065107419049,
+      "c_kosullu": 63.50792406916897,
+      "kosullu_bolu_bireysel": 0.971653785961855,
+      "hizalanma_kosullu_deg": 0.7674759270903245,
+      "rho_farki_phi0_tasarimina_gore": 0.0678,
+      "c_phi0_tasarimi": 71.834049473438
+     },
+     {
+      "phi_deg": 0.0,
+      "kume": "test",
+      "c_bireysel": 62.42433054336576,
+      "c_kosullu": 65.53997047841514,
+      "kosullu_bolu_bireysel": 1.0499106663688602,
+      "hizalanma_kosullu_deg": 1.9688351083481772,
+      "rho_farki_phi0_tasarimina_gore": 0.0,
+      "c_phi0_tasarimi": 65.53997047840866,
+      "c_komsu_tasarim": 65.80285874794876,
+      "komsu_bolu_bireysel": 1.0541219773632327
+     },
+     {
+      "phi_deg": 15.0,
+      "kume": "egitim",
+      "c_bireysel": 53.92356071240462,
+      "c_kosullu": 53.41613620666087,
+      "kosullu_bolu_bireysel": 0.9905899295402608,
+      "hizalanma_kosullu_deg": 0.8761782121432634,
+      "rho_farki_phi0_tasarimina_gore": 0.0633,
+      "c_phi0_tasarimi": 61.30850521219101
+     },
+     {
+      "phi_deg": 30.0,
+      "kume": "test",
+      "c_bireysel": 41.42866384965916,
+      "c_kosullu": 48.93069199213351,
+      "kosullu_bolu_bireysel": 1.1810830339520126,
+      "hizalanma_kosullu_deg": 3.0433450843621,
+      "rho_farki_phi0_tasarimina_gore": 0.1253,
+      "c_phi0_tasarimi": 60.27347137566869,
+      "c_komsu_tasarim": 47.784667627006456,
+      "komsu_bolu_bireysel": 1.1534204385739462
+     },
+     {
+      "phi_deg": 45.0,
+      "kume": "egitim",
+      "c_bireysel": 30.240301364151897,
+      "c_kosullu": 29.79510895331845,
+      "kosullu_bolu_bireysel": 0.9852781754562409,
+      "hizalanma_kosullu_deg": 0.8960764820330916,
+      "rho_farki_phi0_tasarimina_gore": 0.1755,
+      "c_phi0_tasarimi": 62.71220544947659
+     }
+    ],
+    "sure_s": 1155.6031457999998,
+    "egitim_kaybi_son20": 0.23948368104402232,
+    "cond_sigma": 0.25
+   },
+   "kosullu_fourier0.5": {
+    "satirlar": [
+     {
+      "phi_deg": -45.0,
+      "kume": "egitim",
+      "c_bireysel": 36.09490690460162,
+      "c_kosullu": 49.63404032002425,
+      "kosullu_bolu_bireysel": 1.3750981669299323,
+      "hizalanma_kosullu_deg": 0.901309296739558,
+      "rho_farki_phi0_tasarimina_gore": 0.2183,
+      "c_phi0_tasarimi": 136.3875002065128
+     },
+     {
+      "phi_deg": -30.0,
+      "kume": "test",
+      "c_bireysel": 65.08803378979223,
+      "c_kosullu": 99.08497333262402,
+      "kosullu_bolu_bireysel": 1.5223224233908803,
+      "hizalanma_kosullu_deg": 9.224340210801289,
+      "rho_farki_phi0_tasarimina_gore": 0.2032,
+      "c_phi0_tasarimi": 135.13275317228147,
+      "c_komsu_tasarim": 63.07167894162225,
+      "komsu_bolu_bireysel": 0.9690211129332623
+     },
+     {
+      "phi_deg": -15.0,
+      "kume": "egitim",
+      "c_bireysel": 65.36065107419049,
+      "c_kosullu": 65.36379039154184,
+      "kosullu_bolu_bireysel": 1.0000480306927755,
+      "hizalanma_kosullu_deg": 0.8626834875007474,
+      "rho_farki_phi0_tasarimina_gore": 0.1347,
+      "c_phi0_tasarimi": 130.66663329013477
+     },
+     {
+      "phi_deg": 0.0,
+      "kume": "test",
+      "c_bireysel": 62.42433054336576,
+      "c_kosullu": 124.18583377579515,
+      "kosullu_bolu_bireysel": 1.989381907580476,
+      "hizalanma_kosullu_deg": 9.697184313419772,
+      "rho_farki_phi0_tasarimina_gore": 0.0,
+      "c_phi0_tasarimi": 124.18583377579432,
+      "c_komsu_tasarim": 65.80285874794876,
+      "komsu_bolu_bireysel": 1.0541219773632327
+     },
+     {
+      "phi_deg": 15.0,
+      "kume": "egitim",
+      "c_bireysel": 53.92356071240462,
+      "c_kosullu": 55.78733901228009,
+      "kosullu_bolu_bireysel": 1.0345633388309745,
+      "hizalanma_kosullu_deg": 0.8657845857801988,
+      "rho_farki_phi0_tasarimina_gore": 0.1268,
+      "c_phi0_tasarimi": 117.42687962543602
+     },
+     {
+      "phi_deg": 30.0,
+      "kume": "test",
+      "c_bireysel": 41.42866384965916,
+      "c_kosullu": 90.48009445846097,
+      "kosullu_bolu_bireysel": 2.1839974078528086,
+      "hizalanma_kosullu_deg": 9.470254373793683,
+      "rho_farki_phi0_tasarimina_gore": 0.201,
+      "c_phi0_tasarimi": 112.20082714532694,
+      "c_komsu_tasarim": 47.784667627006456,
+      "komsu_bolu_bireysel": 1.1534204385739462
+     },
+     {
+      "phi_deg": 45.0,
+      "kume": "egitim",
+      "c_bireysel": 30.240301364151897,
+      "c_kosullu": 33.09911448506468,
+      "kosullu_bolu_bireysel": 1.094536528802644,
+      "hizalanma_kosullu_deg": 1.0600698654445113,
+      "rho_farki_phi0_tasarimina_gore": 0.2262,
+      "c_phi0_tasarimi": 109.90799287711528
+     }
+    ],
+    "sure_s": 1154.6618478999999,
+    "egitim_kaybi_son20": 0.24770149747123912,
+    "cond_sigma": 0.5
+   }
+  },
+  "secilen_surum": "kosullu_fourier0.25",
+  "secim_olcutu": "eğitim kaybı (son 20 iterasyon ortalaması); test açıları kullanılmadı",
+  "satirlar": [
+   {
+    "phi_deg": -45.0,
+    "kume": "egitim",
+    "c_bireysel": 36.09490690460162,
+    "c_kosullu": 48.615987964629475,
+    "kosullu_bolu_bireysel": 1.3468932914308633,
+    "hizalanma_kosullu_deg": 0.7909332919055562,
+    "rho_farki_phi0_tasarimina_gore": 0.2063,
+    "c_phi0_tasarimi": 83.7632939719706
+   },
+   {
+    "phi_deg": -30.0,
+    "kume": "test",
+    "c_bireysel": 65.08803378979223,
+    "c_kosullu": 65.2155076323699,
+    "kosullu_bolu_bireysel": 1.00195848353615,
+    "hizalanma_kosullu_deg": 2.313438747692386,
+    "rho_farki_phi0_tasarimina_gore": 0.1441,
+    "c_phi0_tasarimi": 78.50424881346352,
+    "c_komsu_tasarim": 63.07167894162225,
+    "komsu_bolu_bireysel": 0.9690211129332623
+   },
+   {
+    "phi_deg": -15.0,
+    "kume": "egitim",
+    "c_bireysel": 65.36065107419049,
+    "c_kosullu": 63.50792406916897,
+    "kosullu_bolu_bireysel": 0.971653785961855,
+    "hizalanma_kosullu_deg": 0.7674759270903245,
+    "rho_farki_phi0_tasarimina_gore": 0.0678,
+    "c_phi0_tasarimi": 71.834049473438
+   },
+   {
+    "phi_deg": 0.0,
+    "kume": "test",
+    "c_bireysel": 62.42433054336576,
+    "c_kosullu": 65.53997047841514,
+    "kosullu_bolu_bireysel": 1.0499106663688602,
+    "hizalanma_kosullu_deg": 1.9688351083481772,
+    "rho_farki_phi0_tasarimina_gore": 0.0,
+    "c_phi0_tasarimi": 65.53997047840866,
+    "c_komsu_tasarim": 65.80285874794876,
+    "komsu_bolu_bireysel": 1.0541219773632327
+   },
+   {
+    "phi_deg": 15.0,
+    "kume": "egitim",
+    "c_bireysel": 53.92356071240462,
+    "c_kosullu": 53.41613620666087,
+    "kosullu_bolu_bireysel": 0.9905899295402608,
+    "hizalanma_kosullu_deg": 0.8761782121432634,
+    "rho_farki_phi0_tasarimina_gore": 0.0633,
+    "c_phi0_tasarimi": 61.30850521219101
+   },
+   {
+    "phi_deg": 30.0,
+    "kume": "test",
+    "c_bireysel": 41.42866384965916,
+    "c_kosullu": 48.93069199213351,
+    "kosullu_bolu_bireysel": 1.1810830339520126,
+    "hizalanma_kosullu_deg": 3.0433450843621,
+    "rho_farki_phi0_tasarimina_gore": 0.1253,
+    "c_phi0_tasarimi": 60.27347137566869,
+    "c_komsu_tasarim": 47.784667627006456,
+    "komsu_bolu_bireysel": 1.1534204385739462
+   },
+   {
+    "phi_deg": 45.0,
+    "kume": "egitim",
+    "c_bireysel": 30.240301364151897,
+    "c_kosullu": 29.79510895331845,
+    "kosullu_bolu_bireysel": 0.9852781754562409,
+    "hizalanma_kosullu_deg": 0.8960764820330916,
+    "rho_farki_phi0_tasarimina_gore": 0.1755,
+    "c_phi0_tasarimi": 62.71220544947659
+   }
+  ],
+  "sure_kosullu_s": 1155.6031457999998,
+  "sure_bireysel_toplam_s": 1763.8,
+  "egitim_acilari": [
+   -45.0,
+   -15.0,
+   15.0,
+   45.0
+  ],
+  "test_acilari": [
+   -30.0,
+   0.0,
+   30.0
+  ]
+ }
+}

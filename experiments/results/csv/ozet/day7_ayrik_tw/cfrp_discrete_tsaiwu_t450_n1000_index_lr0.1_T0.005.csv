@@ -1,0 +1,2 @@
+malzeme,mod,iter,sure_s,c_gri,c_keskin,M*_g,M_keskin/M*,V*/V_dolu,grilik,aci_grilik,bosluk_orani,hizalanma_deg,S_max,SF*S_max,FI_max,S_kose,S_max_yuk_bolgesi_dahil,kritik_x,kritik_y,kisit,t_iters,kisit_saglandi
+cfrp,discrete,1000,1275.9,145.4948893,142.2564896,1.0176,0.998828125,0.2,0.01951580173,0.00163970671,0.38203125,14.69967577,2.632678201,3.949017301,3.397435181,2.632678201,2.632678201,39.5,40.5,Tsai-Wu,450,False

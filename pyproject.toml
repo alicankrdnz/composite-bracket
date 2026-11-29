@@ -1,0 +1,9 @@
+[project]
+name = "cfao"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.15", "numpy>=2.5", "scipy>=1.18", "matplotlib>=3.11", "pytest>=9.2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

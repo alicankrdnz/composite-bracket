@@ -1,0 +1,16 @@
+[
+ {
+  "malzeme": "cfrp",
+  "mod": "continuous",
+  "c_kayitli": 61.08508798994653,
+  "c_simdi": 61.08508798994653,
+  "goreli_fark": 0.0
+ },
+ {
+  "malzeme": "gfrp",
+  "mod": "discrete",
+  "c_kayitli": 255.1585701188847,
+  "c_simdi": 255.1585701188847,
+  "goreli_fark": 0.0
+ }
+]

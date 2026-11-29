@@ -1,0 +1,26 @@
+
+=== T300/5208 CFRP ===
+mesh 100×100, aktif eleman 6400, serbest DOF 20320, katman 4
+c = 1.884980e+02 N·mm   forward 186 ms, backward 22 ms
+pasif elemanlarda max |∂c/∂ρ| = 0.0e+00
+Taylor testi:      h          r0 (O(h))     r1 (O(h²))
+               1.00e-01    1.8552e-03    1.8941e-04
+               5.00e-02    9.7497e-04    4.7352e-05
+               2.50e-02    4.9932e-04    1.1838e-05
+               1.25e-02    2.5262e-04    2.9596e-06
+               6.25e-03    1.2705e-04    7.4022e-07
+  eğim r0: [0.928 0.965 0.983 0.992]   (beklenen 1)
+  eğim r1: [2.    2.    2.    1.999]   (beklenen 2)
+
+=== E-cam/epoksi GFRP ===
+mesh 100×100, aktif eleman 6400, serbest DOF 20320, katman 4
+c = 5.746844e+02 N·mm   forward 213 ms, backward 17 ms
+pasif elemanlarda max |∂c/∂ρ| = 0.0e+00
+Taylor testi:      h          r0 (O(h))     r1 (O(h²))
+               1.00e-01    4.1287e-03    8.1561e-04
+               5.00e-02    2.2682e-03    2.0390e-04
+               2.50e-02    1.1851e-03    5.0976e-05
+               1.25e-02    6.0529e-04    1.2743e-05
+               6.25e-03    3.0583e-04    3.1853e-06
+  eğim r0: [0.864 0.937 0.969 0.985]   (beklenen 1)
+  eğim r1: [2. 2. 2. 2.]   (beklenen 2)
