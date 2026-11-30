@@ -1,0 +1,7 @@
+﻿yontem,malzeme,medyan_c/c_opt,1.6_ustu_ornek
+c_knn,CFRP,1.0086,0
+c_knn,GFRP,1.0111,0
+c_cnn,CFRP,1.1498,8
+c_cnn,GFRP,1.0392,10
+c_cnn_fizik,CFRP,0.9881,0
+c_cnn_fizik,GFRP,0.9609,0

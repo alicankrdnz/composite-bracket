@@ -1,0 +1,7 @@
+﻿malzeme,tasarim,phi_deg,kutle_orani,c_Nmm,c/c_opt
+CFRP,opt,-55.6,0.186,28.522,1.0
+CFRP,cnn,-55.6,0.186,31.405,1.101
+CFRP,cnn_fizik,-55.6,0.186,28.2,0.989
+GFRP,opt,9.2,0.251,179.058,1.0
+GFRP,cnn,9.2,0.251,184.097,1.028
+GFRP,cnn_fizik,9.2,0.251,172.248,0.962
