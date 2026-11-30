@@ -193,6 +193,8 @@ def optimize(problem: Problem, material: LaminaMaterial, lam: LaminateConfig,
         if extra_loss is not None and it > 0 and it == getattr(extra_loss, "start", -1):
             adam = torch.optim.Adam(net.parameters(), lr=opt.lr * getattr(extra_loss, "lr_factor", 1.0))
         p, T = schedule(opt, it)
+        if opt.beta_max > 0 and it >= opt.beta_start:
+            net.beta = min(opt.beta_max, 2.0 ** ((it - opt.beta_start) // opt.beta_every))
         rho, ang = net(x, T)
         if fixed_ang is not None:
             ang = fixed_ang

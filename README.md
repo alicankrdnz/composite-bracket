@@ -16,6 +16,9 @@ Değişken katman sayısı ve Tsai-Wu kırılma kısıtı (P-norm, qp-relaxation
 Ayrıntılı rapor: **[docs/RAPOR.md](docs/RAPOR.md)** · Tüm sonuç tabloları:
 [docs/SONUCLAR.md](docs/SONUCLAR.md) · Matematiksel formülasyon: [docs/SPEC.md](docs/SPEC.md)
 
+**İkinci çalışma, kendi FEA verimizle makine öğrenmesi:** [docs/ML_RAPOR.md](docs/ML_RAPOR.md). 1000 FEA optimumu
+üzerinde eğitilen ağ, (yük açısı, kütle, malzeme) → optimum tasarım tahmini yapıyor; CFRP–GFRP karşılaştırması içeriyor.
+
 ## Kurulum
 
 Python 3.14.6 ile test edildi (Windows, CPU).
@@ -117,6 +120,10 @@ Ayrıntılar ve sınırlamalar RAPOR'dadır; başarısız durumlar da raporlanm�
   GFRP'de %10 düşük) ve tohuma çok daha az duyarlı; NN'nin fiber alanı ~%40 daha düzgün (RAPOR §6.7).
 - **Genelleme:** yük açısına koşullu tek ağ, eğitimde görmediği açılarda ayrı optimizasyondan %0–18
   geride tasarım üretiyor (< 1 s); basit sürüm eksik öğrendi, yüksek frekanslı sürüm ezberledi (RAPOR §6.8).
+- **Veri güdümlü model (ML_RAPOR):** MSE ile eğitilen ağ compliance'ı R² = 0.999 ile tahmin ediyor, ama
+  tasarımları en yakın komşudan kötü (veride çok-modlu optimumlar). Diferansiyellenebilir FEA ile fizik
+  kayıplı ince ayardan sonra görülmemiş 100 test probleminde medyan c / c_optimum = 0.976; sonuç
+  200×200 mesh'te de korunuyor.
 
 ## Kaynak
 

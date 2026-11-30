@@ -1,0 +1,32 @@
+başlangıç: doğrulama medyan c/c_opt 1.1442
+epoch   0  fizik c_p/c_opt 1.1935  doğrulama medyan c/c_opt 1.0661
+epoch   1  fizik c_p/c_opt 1.1201  doğrulama medyan c/c_opt 1.0480
+epoch   2  fizik c_p/c_opt 1.0894  doğrulama medyan c/c_opt 1.0328
+epoch   3  fizik c_p/c_opt 1.0708  doğrulama medyan c/c_opt 1.0265
+epoch   4  fizik c_p/c_opt 1.0578  doğrulama medyan c/c_opt 1.0181
+epoch   5  fizik c_p/c_opt 1.0481  doğrulama medyan c/c_opt 1.0082
+epoch   6  fizik c_p/c_opt 1.0405  doğrulama medyan c/c_opt 1.0042
+epoch   7  fizik c_p/c_opt 1.0339  doğrulama medyan c/c_opt 1.0008
+epoch   8  fizik c_p/c_opt 1.0283  doğrulama medyan c/c_opt 0.9954
+epoch   9  fizik c_p/c_opt 1.0234  doğrulama medyan c/c_opt 0.9906
+epoch  10  fizik c_p/c_opt 1.0195  doğrulama medyan c/c_opt 0.9904
+epoch  11  fizik c_p/c_opt 1.0158  doğrulama medyan c/c_opt 0.9888
+epoch  12  fizik c_p/c_opt 1.0122  doğrulama medyan c/c_opt 0.9870
+epoch  13  fizik c_p/c_opt 1.0092  doğrulama medyan c/c_opt 0.9842
+epoch  14  fizik c_p/c_opt 1.0061  doğrulama medyan c/c_opt 0.9836
+epoch  15  fizik c_p/c_opt 1.0038  doğrulama medyan c/c_opt 0.9827
+epoch  16  fizik c_p/c_opt 1.0018  doğrulama medyan c/c_opt 0.9795
+epoch  17  fizik c_p/c_opt 0.9991  doğrulama medyan c/c_opt 0.9793
+epoch  18  fizik c_p/c_opt 0.9971  doğrulama medyan c/c_opt 0.9764
+epoch  19  fizik c_p/c_opt 0.9950  doğrulama medyan c/c_opt 0.9748
+epoch  20  fizik c_p/c_opt 0.9933  doğrulama medyan c/c_opt 0.9744
+epoch  21  fizik c_p/c_opt 0.9918  doğrulama medyan c/c_opt 0.9728
+epoch  22  fizik c_p/c_opt 0.9900  doğrulama medyan c/c_opt 0.9712
+epoch  23  fizik c_p/c_opt 0.9977  doğrulama medyan c/c_opt 0.9764
+epoch  24  fizik c_p/c_opt 0.9903  doğrulama medyan c/c_opt 0.9695
+epoch  25  fizik c_p/c_opt 0.9871  doğrulama medyan c/c_opt 0.9690
+epoch  26  fizik c_p/c_opt 0.9858  doğrulama medyan c/c_opt 0.9674
+epoch  27  fizik c_p/c_opt 0.9841  doğrulama medyan c/c_opt 0.9676
+epoch  28  fizik c_p/c_opt 0.9836  doğrulama medyan c/c_opt 0.9669
+epoch  29  fizik c_p/c_opt 0.9822  doğrulama medyan c/c_opt 0.9663
+bitti: cnn, 30 epoch, 43.6 dk

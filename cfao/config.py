@@ -95,7 +95,8 @@ class NetworkConfig:
 
 @dataclass
 class OptimConfig:
-    """Optimizasyon ve continuation (SPEC §7). parametrization: "nn" (CFAONet) | "direct" (direct.py, filtre r mm)."""
+    """Optimizasyon ve continuation (SPEC §7). parametrization: "nn" (CFAONet) | "direct" (direct.py, filtre r mm).
+    beta_max > 0: direct modda Heaviside β, beta_start'tan itibaren her beta_every iterasyonda 2 katı (1 → beta_max)."""
     n_iter: int = 300
     lr: float = 5e-3
     p_start: float = 1.0
@@ -118,6 +119,9 @@ class OptimConfig:
     tol_mass: float = 0.01
     parametrization: str = "nn"
     filter_radius: float = 2.5
+    beta_max: float = 0.0
+    beta_start: int = 100
+    beta_every: int = 40
 
 
 @dataclass
@@ -222,3 +226,69 @@ def conditional_reference_config(phi_deg: float) -> ProjectConfig:
     cfg.geometry.load_angle_deg = phi_deg
     cfg.optim.mass_mode = "projection"
     return cfg
+
+
+@dataclass
+class DatasetConfig:
+    """Veri güdümlü model için FEA ile üretilen optimum tasarım veri seti (50×50, klasik optimizasyon).
+
+    Girdiler: yük açısı φ [derece], kütle oranı, malzeme. Her örnek bağımsız tohumla rastgele örneklenir.
+    """
+    n_samples: int = 1000
+    phi_range_deg: tuple = (-60.0, 60.0)
+    mass_range: tuple = (0.15, 0.30)
+    materials: tuple = ("cfrp", "gfrp")
+    nel: int = 50
+    n_load_nodes: int = 3
+    filter_radius: float = 5.0
+    n_iter: int = 300
+    beta_max: float = 16.0
+    seed: int = 2026
+
+
+def dataset_sample(dc: DatasetConfig, index: int) -> tuple[dict, ProjectConfig]:
+    """index. örneğin parametreleri ve onu üreten optimizasyon ayarı (deterministik)."""
+    import numpy as np
+    rng = np.random.default_rng([dc.seed, index])
+    params = {"phi_deg": float(rng.uniform(*dc.phi_range_deg)),
+              "mass_fraction": float(rng.uniform(*dc.mass_range)),
+              "material": str(dc.materials[int(rng.integers(len(dc.materials)))])}
+    cfg = direct_config(params["material"], seed=index, radius=dc.filter_radius)
+    cfg.geometry.nelx = cfg.geometry.nely = dc.nel
+    cfg.geometry.n_load_nodes = dc.n_load_nodes
+    cfg.geometry.load_angle_deg = params["phi_deg"]
+    cfg.optim.mass_fraction = params["mass_fraction"]
+    cfg.optim.n_iter = dc.n_iter
+    cfg.optim.beta_max = dc.beta_max
+    return params, cfg
+
+
+@dataclass
+class SurrogateConfig:
+    """Veri güdümlü model (parametre → optimum tasarım alanı + compliance) eğitim ayarları."""
+    split: tuple = (0.8, 0.1, 0.1)
+    split_seed: int = 0
+    epochs: int = 400
+    batch: int = 32
+    lr: float = 1e-3
+    weight_decay: float = 1e-5
+    w_angle: float = 0.5
+    w_logc: float = 0.1
+    patience: int = 60
+    mlp_hidden: int = 256
+    cnn_channels: int = 64
+    seed: int = 0
+
+
+@dataclass
+class PhysicsTuneConfig:
+    """Fizik kayıplı ince ayar: kayıp = ortalama c_p(tahmin)/c_optimum + w_sup·(denetimli ρ/açı kaybı) + w_logc·log c kaybı.
+    Model seçimi: doğrulama kümesinde ikilenmiş tasarımın saf FEA c / c_optimum medyanı (gerçek ölçüt)."""
+    epochs: int = 30
+    batch: int = 16
+    lr: float = 1e-4
+    p: float = 3.0
+    w_sup: float = 0.1
+    w_logc: float = 0.1
+    patience: int = 8
+    seed: int = 0

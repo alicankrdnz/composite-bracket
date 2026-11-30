@@ -1,0 +1,14 @@
+epoch    0  eğitim 2.41734  doğrulama 1.53650
+epoch   25  eğitim 0.09043  doğrulama 0.09008
+epoch   50  eğitim 0.08637  doğrulama 0.08640
+epoch   75  eğitim 0.08499  doğrulama 0.08575
+epoch  100  eğitim 0.08407  doğrulama 0.08437
+epoch  125  eğitim 0.08350  doğrulama 0.08395
+epoch  150  eğitim 0.08327  doğrulama 0.08419
+epoch  175  eğitim 0.08292  doğrulama 0.08389
+epoch  200  eğitim 0.08255  doğrulama 0.08349
+epoch  225  eğitim 0.08211  doğrulama 0.08334
+epoch  250  eğitim 0.08198  doğrulama 0.08315
+epoch  275  eğitim 0.08193  doğrulama 0.08316
+epoch  300  eğitim 0.08172  doğrulama 0.08377
+bitti: cnn, 318 epoch, en iyi 257, 145.4 dk

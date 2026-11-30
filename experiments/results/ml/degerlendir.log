@@ -1,0 +1,485 @@
+  1/100 # 322 gfrp  ref  213.910  mlp 1.059  cnn 1.088  cnn_fizik 0.943  knn 0.992
+  2/100 # 772 cfrp  ref   39.415  mlp 1.326  cnn 1.227  cnn_fizik 1.003  knn 1.092
+  3/100 # 217 cfrp  ref   42.105  mlp 1.129  cnn 1.142  cnn_fizik 0.987  knn 0.993
+  4/100 # 352 cfrp  ref   26.474  mlp 1.108  cnn 1.171  cnn_fizik 0.984  knn 0.984
+  5/100 # 593 cfrp  ref   21.038  mlp 1.122  cnn 1.084  cnn_fizik 1.010  knn 1.022
+  6/100 # 591 cfrp  ref   29.621  mlp 1.156  cnn 1.171  cnn_fizik 1.007  knn 1.013
+  7/100 # 695 cfrp  ref   27.394  mlp 1.098  cnn 1.092  cnn_fizik 1.005  knn 0.991
+  8/100 # 188 gfrp  ref  179.320  mlp 1.011  cnn 1.008  cnn_fizik 0.967  knn 0.998
+  9/100 # 751 cfrp  ref   35.939  mlp 1.162  cnn 1.166  cnn_fizik 0.994  knn 1.010
+ 10/100 # 341 gfrp  ref  156.076  mlp 1.040  cnn 1.061  cnn_fizik 0.925  knn 1.040
+ 11/100 # 916 gfrp  ref  116.233  mlp 1.079  cnn 1.024  cnn_fizik 0.968  knn 1.039
+ 12/100 #   3 gfrp  ref  304.835  mlp 3.276  cnn 3.097  cnn_fizik 0.941  knn 0.990
+ 13/100 # 919 gfrp  ref   99.308  mlp 1.023  cnn 1.023  cnn_fizik 1.000  knn 1.023
+ 14/100 # 949 gfrp  ref  213.692  mlp 1.367  cnn 1.306  cnn_fizik 0.955  knn 1.004
+ 15/100 # 490 cfrp  ref   24.085  mlp 1.150  cnn 1.175  cnn_fizik 0.949  knn 0.977
+ 16/100 # 143 gfrp  ref  176.964  mlp 1.006  cnn 1.002  cnn_fizik 0.943  knn 1.009
+ 17/100 # 939 cfrp  ref   39.099  mlp 1.126  cnn 1.109  cnn_fizik 0.991  knn 0.992
+ 18/100 # 414 cfrp  ref   28.942  mlp 1.115  cnn 1.091  cnn_fizik 0.980  knn 0.979
+ 19/100 #  66 gfrp  ref  145.471  mlp 1.011  cnn 1.009  cnn_fizik 0.954  knn 0.996
+ 20/100 # 675 gfrp  ref  173.347  mlp 1.014  cnn 1.010  cnn_fizik 0.958  knn 0.987
+ 21/100 #  76 gfrp  ref  210.333  mlp 1.072  cnn 1.075  cnn_fizik 0.972  knn 1.028
+ 22/100 # 749 gfrp  ref   88.404  mlp 1.002  cnn 0.995  cnn_fizik 0.975  knn 1.000
+ 23/100 # 875 gfrp  ref  112.904  mlp 1.088  cnn 1.061  cnn_fizik 0.977  knn 1.002
+ 24/100 # 465 cfrp  ref   34.455  mlp 1.115  cnn 1.119  cnn_fizik 0.960  knn 0.994
+ 25/100 # 980 gfrp  ref  159.602  mlp 1.044  cnn 1.048  cnn_fizik 0.965  knn 1.034
+ 26/100 # 156 gfrp  ref  103.261  mlp 1.039  cnn 1.033  cnn_fizik 0.975  knn 1.012
+ 27/100 # 466 gfrp  ref  153.120  mlp 1.022  cnn 1.014  cnn_fizik 0.974  knn 1.005
+ 28/100 # 658 gfrp  ref  175.751  mlp 1.012  cnn 1.009  cnn_fizik 0.960  knn 1.011
+ 29/100 # 390 cfrp  ref   30.804  mlp 1.164  cnn 1.165  cnn_fizik 1.002  knn 1.039
+ 30/100 # 835 cfrp  ref   60.229  mlp 1.358  cnn 3.176  cnn_fizik 0.947  knn 1.021
+ 31/100 # 193 gfrp  ref  225.395  mlp 1.414  cnn 1.680  cnn_fizik 0.933  knn 0.985
+ 32/100 # 280 gfrp  ref  309.296  mlp 2.263  cnn 2.279  cnn_fizik 0.909  knn 0.988
+ 33/100 # 757 cfrp  ref   34.268  mlp 1.109  cnn 1.143  cnn_fizik 1.008  knn 1.021
+ 34/100 # 536 cfrp  ref   33.475  mlp 1.148  cnn 1.125  cnn_fizik 0.998  knn 0.988
+ 35/100 # 963 cfrp  ref   33.186  mlp 1.164  cnn 1.191  cnn_fizik 1.020  knn 1.050
+ 36/100 # 571 gfrp  ref  264.160  mlp 4.278  cnn 4.484  cnn_fizik 0.951  knn 1.028
+ 37/100 # 441 cfrp  ref   34.178  mlp 1.145  cnn 1.172  cnn_fizik 0.994  knn 0.996
+ 38/100 #  21 cfrp  ref   35.125  mlp 1.099  cnn 1.143  cnn_fizik 1.021  knn 1.026
+ 39/100 # 830 cfrp  ref   27.909  mlp 1.086  cnn 1.058  cnn_fizik 0.961  knn 1.044
+ 40/100 # 700 gfrp  ref   88.386  mlp 1.044  cnn 1.048  cnn_fizik 0.975  knn 1.013
+ 41/100 # 431 cfrp  ref   32.207  mlp 1.166  cnn 1.147  cnn_fizik 1.015  knn 1.012
+ 42/100 # 896 gfrp  ref  104.034  mlp 1.006  cnn 1.002  cnn_fizik 0.976  knn 1.017
+ 43/100 # 444 cfrp  ref   19.592  mlp 1.123  cnn 1.138  cnn_fizik 0.958  knn 0.988
+ 44/100 # 574 gfrp  ref  219.726  mlp 1.043  cnn 1.038  cnn_fizik 0.938  knn 0.990
+ 45/100 # 499 cfrp  ref   35.370  mlp 1.167  cnn 1.151  cnn_fizik 0.987  knn 1.009
+ 46/100 # 301 gfrp  ref  163.717  mlp 1.103  cnn 1.079  cnn_fizik 0.942  knn 1.023
+ 47/100 # 598 cfrp  ref   37.639  mlp 1.161  cnn 1.144  cnn_fizik 1.027  knn 1.019
+ 48/100 # 319 cfrp  ref   39.514  mlp 1.121  cnn 1.136  cnn_fizik 0.956  knn 0.983
+ 49/100 # 637 cfrp  ref   44.752  mlp 1.406  cnn 3.027  cnn_fizik 0.899  knn 1.004
+ 50/100 # 282 cfrp  ref   34.759  mlp 1.125  cnn 1.100  cnn_fizik 0.975  knn 0.995
+ 51/100 # 307 gfrp  ref  177.561  mlp 1.206  cnn 1.270  cnn_fizik 0.974  knn 1.013
+ 52/100 # 613 cfrp  ref   19.055  mlp 1.149  cnn 1.152  cnn_fizik 0.995  knn 1.015
+ 53/100 # 240 cfrp  ref   33.528  mlp 1.154  cnn 1.134  cnn_fizik 0.979  knn 0.978
+ 54/100 # 561 gfrp  ref  144.694  mlp 1.047  cnn 1.002  cnn_fizik 0.962  knn 1.025
+ 55/100 # 570 cfrp  ref   33.768  mlp 1.096  cnn 1.132  cnn_fizik 1.000  knn 0.998
+ 56/100 # 699 cfrp  ref   32.016  mlp 1.117  cnn 1.142  cnn_fizik 1.028  knn 1.007
+ 57/100 # 681 gfrp  ref  121.959  mlp 1.006  cnn 1.001  cnn_fizik 0.967  knn 1.013
+ 58/100 # 936 cfrp  ref   39.528  mlp 1.247  cnn 1.240  cnn_fizik 0.986  knn 0.999
+ 59/100 # 864 cfrp  ref   49.397  mlp 1.150  cnn 1.152  cnn_fizik 0.957  knn 0.997
+ 60/100 # 616 gfrp  ref  212.763  mlp 1.033  cnn 1.029  cnn_fizik 0.939  knn 0.997
+ 61/100 # 317 gfrp  ref  215.882  mlp 1.022  cnn 1.034  cnn_fizik 0.936  knn 1.006
+ 62/100 # 780 gfrp  ref   81.639  mlp 1.031  cnn 1.012  cnn_fizik 0.995  knn 1.007
+ 63/100 # 719 cfrp  ref   35.521  mlp 1.151  cnn 1.140  cnn_fizik 0.976  knn 1.005
+ 64/100 # 753 cfrp  ref   26.987  mlp 1.051  cnn 1.054  cnn_fizik 0.958  knn 0.988
+ 65/100 # 800 cfrp  ref   16.451  mlp 1.155  cnn 1.153  cnn_fizik 1.003  knn 1.027
+ 66/100 # 568 cfrp  ref   28.958  mlp 1.130  cnn 1.173  cnn_fizik 1.016  knn 1.031
+ 67/100 # 302 cfrp  ref   37.005  mlp 1.175  cnn 1.184  cnn_fizik 0.998  knn 1.033
+ 68/100 # 826 gfrp  ref  179.058  mlp 1.031  cnn 1.028  cnn_fizik 0.962  knn 1.009
+ 69/100 # 782 cfrp  ref   36.028  mlp 1.608  cnn 3.217  cnn_fizik 0.977  knn 1.007
+ 70/100 #  73 gfrp  ref  246.208  mlp 1.956  cnn 2.186  cnn_fizik 0.938  knn 1.012
+ 71/100 # 934 gfrp  ref   85.992  mlp 1.170  cnn 1.150  cnn_fizik 0.945  knn 1.014
+ 72/100 # 775 cfrp  ref   28.850  mlp 3.176  cnn 3.204  cnn_fizik 0.983  knn 1.070
+ 73/100 # 889 cfrp  ref   34.003  mlp 1.133  cnn 1.129  cnn_fizik 0.998  knn 0.997
+ 74/100 # 115 gfrp  ref  162.265  mlp 3.131  cnn 3.565  cnn_fizik 1.013  knn 1.053
+ 75/100 # 287 gfrp  ref  266.951  mlp 3.374  cnn 3.922  cnn_fizik 0.914  knn 0.964
+ 76/100 # 191 gfrp  ref   94.199  mlp 1.052  cnn 1.040  cnn_fizik 0.943  knn 0.979
+ 77/100 # 496 gfrp  ref  206.286  mlp 3.095  cnn 3.109  cnn_fizik 0.984  knn 0.994
+ 78/100 # 104 gfrp  ref  236.024  mlp 2.401  cnn 2.782  cnn_fizik 0.952  knn 1.019
+ 79/100 # 176 cfrp  ref   40.059  mlp 1.127  cnn 1.149  cnn_fizik 0.966  knn 1.043
+ 80/100 # 845 cfrp  ref   14.389  mlp 1.189  cnn 1.192  cnn_fizik 1.028  knn 1.020
+ 81/100 # 844 gfrp  ref  134.334  mlp 1.028  cnn 1.023  cnn_fizik 0.993  knn 1.016
+ 82/100 #   7 cfrp  ref   38.550  mlp 4.230  cnn 4.417  cnn_fizik 0.984  knn 1.098
+ 83/100 # 487 gfrp  ref  200.715  mlp 1.463  cnn 1.514  cnn_fizik 1.022  knn 1.013
+ 84/100 # 959 cfrp  ref   35.799  mlp 1.171  cnn 1.139  cnn_fizik 1.001  knn 0.998
+ 85/100 # 351 cfrp  ref   30.148  mlp 1.119  cnn 1.131  cnn_fizik 1.006  knn 1.008
+ 86/100 # 581 cfrp  ref   35.720  mlp 1.100  cnn 1.134  cnn_fizik 1.000  knn 1.016
+ 87/100 # 881 cfrp  ref   52.317  mlp 1.248  cnn 1.281  cnn_fizik 0.923  knn 1.013
+ 88/100 # 639 cfrp  ref   33.843  mlp 1.127  cnn 1.146  cnn_fizik 0.985  knn 1.028
+ 89/100 # 377 gfrp  ref  215.078  mlp 1.988  cnn 2.153  cnn_fizik 0.949  knn 1.021
+ 90/100 #  78 cfrp  ref   28.522  mlp 1.130  cnn 1.101  cnn_fizik 0.989  knn 1.028
+ 91/100 # 632 cfrp  ref   36.212  mlp 1.173  cnn 1.148  cnn_fizik 0.988  knn 1.004
+ 92/100 # 315 cfrp  ref   65.362  mlp 1.315  cnn 3.257  cnn_fizik 0.933  knn 0.997
+ 93/100 # 950 cfrp  ref   38.629  mlp 1.178  cnn 1.167  cnn_fizik 1.008  knn 1.025
+ 94/100 #  29 gfrp  ref  150.832  mlp 1.114  cnn 1.037  cnn_fizik 0.997  knn 1.018
+ 95/100 # 425 cfrp  ref   45.177  mlp 1.438  cnn 3.484  cnn_fizik 0.940  knn 1.016
+ 96/100 # 184 gfrp  ref  149.171  mlp 1.012  cnn 1.023  cnn_fizik 0.952  knn 0.997
+ 97/100 # 504 cfrp  ref   33.353  mlp 1.138  cnn 1.156  cnn_fizik 0.984  knn 1.001
+ 98/100 # 801 gfrp  ref  124.505  mlp 1.010  cnn 0.995  cnn_fizik 0.964  knn 1.013
+ 99/100 # 975 cfrp  ref   34.956  mlp 1.413  cnn 1.610  cnn_fizik 0.952  knn 1.005
+100/100 # 607 cfrp  ref   13.385  mlp 1.223  cnn 1.226  cnn_fizik 1.061  knn 1.039
+{
+ "cfrp": {
+  "n": 56,
+  "c_veri/c_ref_medyan": 0.9976669076209286,
+  "qi/ref_medyan": 2.2820346035005157,
+  "sabit0/ref_medyan": 11.350254058654318,
+  "c_mlp": {
+   "medyan": 1.1497364485802573,
+   "ortalama": 1.267095023693543,
+   "p90": 1.3818871524009295,
+   "maks": 4.2298001482440775,
+   "min": 1.0507366935720281,
+   "%5_icinde": 0.0,
+   "%10_icinde": 0.08928571428571429
+  },
+  "c_mlp_rho": {
+   "medyan": 1.2495048211554312,
+   "ortalama": 1.4180960069630006,
+   "p90": 1.7029625082180977,
+   "maks": 5.664846925422307,
+   "min": 1.0973452983967373,
+   "%5_icinde": 0.0,
+   "%10_icinde": 0.017857142857142856
+  },
+  "c_mlp_teta": {
+   "medyan": 1.1749154581748615,
+   "ortalama": 1.1987394378771654,
+   "p90": 1.3029774858275658,
+   "maks": 1.4184334094981244,
+   "min": 1.0878432951725578,
+   "%5_icinde": 0.0,
+   "%10_icinde": 0.03571428571428571
+  },
+  "c_cnn": {
+   "medyan": 1.1497581943491932,
+   "ortalama": 1.4376148217913662,
+   "p90": 3.101537282642889,
+   "maks": 4.41678430269861,
+   "min": 1.0540433553585304,
+   "%5_icinde": 0.0,
+   "%10_icinde": 0.10714285714285714
+  },
+  "c_cnn_rho": {
+   "medyan": 1.2454039648599142,
+   "ortalama": 1.6127186715643287,
+   "p90": 3.4434813755516673,
+   "maks": 5.523753682862674,
+   "min": 1.0796064592225436,
+   "%5_icinde": 0.0,
+   "%10_icinde": 0.05357142857142857
+  },
+  "c_cnn_teta": {
+   "medyan": 1.1906709654577285,
+   "ortalama": 1.2112976236727715,
+   "p90": 1.3110921375616509,
+   "maks": 1.4153594000263423,
+   "min": 1.113677711929391,
+   "%5_icinde": 0.0,
+   "%10_icinde": 0.0
+  },
+  "c_cnn_fizik": {
+   "medyan": 0.9881403542771898,
+   "ortalama": 0.9864590301606373,
+   "p90": 1.0178382966268094,
+   "maks": 1.0609035343721909,
+   "min": 0.899371699422555,
+   "%5_icinde": 0.9821428571428571,
+   "%10_icinde": 1.0
+  },
+  "c_cnn_fizik_rho": {
+   "medyan": 1.2889797152256195,
+   "ortalama": 1.33679627935873,
+   "p90": 1.532287141178708,
+   "maks": 2.148231695200436,
+   "min": 1.0969634414949945,
+   "%5_icinde": 0.0,
+   "%10_icinde": 0.017857142857142856
+  },
+  "c_cnn_fizik_teta": {
+   "medyan": 1.1143365202639857,
+   "ortalama": 1.14309751699581,
+   "p90": 1.2402504487039896,
+   "maks": 1.6266907090161264,
+   "min": 1.048909410929675,
+   "%5_icinde": 0.017857142857142856,
+   "%10_icinde": 0.35714285714285715
+  },
+  "c_knn": {
+   "medyan": 1.0086160862180322,
+   "ortalama": 1.0131085250229241,
+   "p90": 1.0410064806809287,
+   "maks": 1.0979361373766028,
+   "min": 0.9774033466374685,
+   "%5_icinde": 0.9464285714285714,
+   "%10_icinde": 1.0
+  },
+  "mlp_iou_medyan": 0.829609628853506,
+  "mlp_aci_hatasi_medyan_deg": 11.300760444536103,
+  "mlp_logc_R2": 0.9891889557269503,
+  "mlp_c_tahmin_hatasi_medyan_%": 2.0310446752382862,
+  "mlp_kutle_orani_aralik": [
+   0.9990991271477286,
+   0.9999912895055085
+  ],
+  "cnn_iou_medyan": 0.8283706198750231,
+  "cnn_aci_hatasi_medyan_deg": 11.258576023844345,
+  "cnn_logc_R2": 0.9941380880575947,
+  "cnn_c_tahmin_hatasi_medyan_%": 1.568272357963918,
+  "cnn_kutle_orani_aralik": [
+   0.9990991271477286,
+   0.9999912895055085
+  ],
+  "cnn_fizik_iou_medyan": 0.7583871135180027,
+  "cnn_fizik_aci_hatasi_medyan_deg": 13.207508772023015,
+  "cnn_fizik_logc_R2": 0.9954517525024135,
+  "cnn_fizik_c_tahmin_hatasi_medyan_%": 1.4775704307799953,
+  "cnn_fizik_kutle_orani_aralik": [
+   0.9990991271477286,
+   0.9999912895055085
+  ]
+ },
+ "gfrp": {
+  "n": 44,
+  "c_veri/c_ref_medyan": 0.9958040548619671,
+  "qi/ref_medyan": 1.867336869253204,
+  "sabit0/ref_medyan": 3.3585940115580915,
+  "c_mlp": {
+   "medyan": 1.045586521567937,
+   "ortalama": 1.4428733280608832,
+   "p90": 2.8871405304668567,
+   "maks": 4.277717108035809,
+   "min": 1.0022936801724727,
+   "%5_icinde": 0.5227272727272727,
+   "%10_icinde": 0.6363636363636364
+  },
+  "c_mlp_rho": {
+   "medyan": 1.0983655362764109,
+   "ortalama": 1.5211966211669747,
+   "p90": 2.961355755903943,
+   "maks": 4.378748378831224,
+   "min": 1.0157997211131011,
+   "%5_icinde": 0.29545454545454547,
+   "%10_icinde": 0.5
+  },
+  "c_mlp_teta": {
+   "medyan": 1.0257838815907565,
+   "ortalama": 1.0299629367730563,
+   "p90": 1.0483738676415162,
+   "maks": 1.1117642001957668,
+   "min": 0.9978333132786927,
+   "%5_icinde": 0.9090909090909091,
+   "%10_icinde": 0.9545454545454546
+  },
+  "c_cnn": {
+   "medyan": 1.0392097774455789,
+   "ortalama": 1.4851914564834536,
+   "p90": 3.002317634876437,
+   "maks": 4.483640010995458,
+   "min": 0.9952570870947347,
+   "%5_icinde": 0.5681818181818182,
+   "%10_icinde": 0.6818181818181818
+  },
+  "c_cnn_rho": {
+   "medyan": 1.0994340702761654,
+   "ortalama": 1.5658708350528905,
+   "p90": 3.0752570753974275,
+   "maks": 4.8293234431988195,
+   "min": 1.0124817473059573,
+   "%5_icinde": 0.38636363636363635,
+   "%10_icinde": 0.5454545454545454
+  },
+  "c_cnn_teta": {
+   "medyan": 1.023798429394203,
+   "ortalama": 1.027768802446559,
+   "p90": 1.0462903283443166,
+   "maks": 1.1062920904461664,
+   "min": 0.9943191191119347,
+   "%5_icinde": 0.9090909090909091,
+   "%10_icinde": 0.9772727272727273
+  },
+  "c_cnn_fizik": {
+   "medyan": 0.9609249780753377,
+   "ortalama": 0.9608914062215361,
+   "p90": 0.9947439441992824,
+   "maks": 1.0221913472092303,
+   "min": 0.9093939274451874,
+   "%5_icinde": 1.0,
+   "%10_icinde": 1.0
+  },
+  "c_cnn_fizik_rho": {
+   "medyan": 1.0477738404265988,
+   "ortalama": 1.069100852428586,
+   "p90": 1.1370659162605348,
+   "maks": 1.2293672684465227,
+   "min": 0.9966470935077503,
+   "%5_icinde": 0.5,
+   "%10_icinde": 0.7727272727272727
+  },
+  "c_cnn_fizik_teta": {
+   "medyan": 1.0254040014149355,
+   "ortalama": 1.0356656850322012,
+   "p90": 1.0834811160303786,
+   "maks": 1.1721813241871417,
+   "min": 0.9893751047409722,
+   "%5_icinde": 0.7727272727272727,
+   "%10_icinde": 0.9318181818181818
+  },
+  "c_knn": {
+   "medyan": 1.0111121653956792,
+   "ortalama": 1.0090231490461403,
+   "p90": 1.0283480292919462,
+   "maks": 1.0528449669483795,
+   "min": 0.96407605677343,
+   "%5_icinde": 0.9772727272727273,
+   "%10_icinde": 1.0
+  },
+  "mlp_iou_medyan": 0.8725604996096799,
+  "mlp_aci_hatasi_medyan_deg": 8.98300863782594,
+  "mlp_logc_R2": 0.9969919637349524,
+  "mlp_c_tahmin_hatasi_medyan_%": 1.188232864696237,
+  "mlp_kutle_orani_aralik": [
+   0.9990261178745523,
+   0.999965195373214
+  ],
+  "cnn_iou_medyan": 0.8793164956548449,
+  "cnn_aci_hatasi_medyan_deg": 8.782995308391552,
+  "cnn_logc_R2": 0.9950291156313278,
+  "cnn_c_tahmin_hatasi_medyan_%": 1.8589950725624638,
+  "cnn_kutle_orani_aralik": [
+   0.9990261178745523,
+   0.999965195373214
+  ],
+  "cnn_fizik_iou_medyan": 0.7793543807959996,
+  "cnn_fizik_aci_hatasi_medyan_deg": 10.685530228979253,
+  "cnn_fizik_logc_R2": 0.9975571058756376,
+  "cnn_fizik_c_tahmin_hatasi_medyan_%": 1.1156238261912255,
+  "cnn_fizik_kutle_orani_aralik": [
+   0.9990261178745523,
+   0.999965195373214
+  ]
+ },
+ "hepsi": {
+  "n": 100,
+  "c_veri/c_ref_medyan": 0.9969048260050462,
+  "qi/ref_medyan": 2.2191844412141184,
+  "sabit0/ref_medyan": 8.216998842497135,
+  "c_mlp": {
+   "medyan": 1.1296157972555978,
+   "ortalama": 1.3444374776151726,
+   "p90": 1.9594568816695355,
+   "maks": 4.277717108035809,
+   "min": 1.0022936801724727,
+   "%5_icinde": 0.23,
+   "%10_icinde": 0.33
+  },
+  "c_mlp_rho": {
+   "medyan": 1.2094621296485522,
+   "ortalama": 1.4634602772127494,
+   "p90": 2.165470701893523,
+   "maks": 5.664846925422307,
+   "min": 1.0157997211131011,
+   "%5_icinde": 0.13,
+   "%10_icinde": 0.23
+  },
+  "c_mlp_teta": {
+   "medyan": 1.1158082516076298,
+   "ortalama": 1.1244777773913572,
+   "p90": 1.2612457806997401,
+   "maks": 1.4184334094981244,
+   "min": 0.9978333132786927,
+   "%5_icinde": 0.4,
+   "%10_icinde": 0.44
+  },
+  "c_cnn": {
+   "medyan": 1.1416180833728644,
+   "ortalama": 1.458548541055885,
+   "p90": 3.0980626174755117,
+   "maks": 4.483640010995458,
+   "min": 0.9952570870947347,
+   "%5_icinde": 0.25,
+   "%10_icinde": 0.36
+  },
+  "c_cnn_rho": {
+   "medyan": 1.1994517725965874,
+   "ortalama": 1.592105623499296,
+   "p90": 3.3405472372984186,
+   "maks": 5.523753682862674,
+   "min": 1.0124817473059573,
+   "%5_icinde": 0.17,
+   "%10_icinde": 0.27
+  },
+  "c_cnn_teta": {
+   "medyan": 1.1230888520801172,
+   "ortalama": 1.1305449423332379,
+   "p90": 1.276171804569393,
+   "maks": 1.4153594000263423,
+   "min": 0.9943191191119347,
+   "%5_icinde": 0.4,
+   "%10_icinde": 0.43
+  },
+  "c_cnn_fizik": {
+   "medyan": 0.9756674492875017,
+   "ortalama": 0.9752092756274329,
+   "p90": 1.0104198471311152,
+   "maks": 1.0609035343721909,
+   "min": 0.899371699422555,
+   "%5_icinde": 0.99,
+   "%10_icinde": 1.0
+  },
+  "c_cnn_fizik_rho": {
+   "medyan": 1.1979340709731616,
+   "ortalama": 1.219010291509467,
+   "p90": 1.4542105987323561,
+   "maks": 2.148231695200436,
+   "min": 0.9966470935077503,
+   "%5_icinde": 0.22,
+   "%10_icinde": 0.35
+  },
+  "c_cnn_fizik_teta": {
+   "medyan": 1.0843841500569096,
+   "ortalama": 1.095827510931822,
+   "p90": 1.181320988313831,
+   "maks": 1.6266907090161264,
+   "min": 0.9893751047409722,
+   "%5_icinde": 0.35,
+   "%10_icinde": 0.61
+  },
+  "c_knn": {
+   "medyan": 1.0095190084393413,
+   "ortalama": 1.0113109595931393,
+   "p90": 1.0387832570609106,
+   "maks": 1.0979361373766028,
+   "min": 0.96407605677343,
+   "%5_icinde": 0.96,
+   "%10_icinde": 1.0
+  },
+  "mlp_iou_medyan": 0.8390370981977622,
+  "mlp_aci_hatasi_medyan_deg": 10.611340660524224,
+  "mlp_logc_R2": 0.999058195100688,
+  "mlp_c_tahmin_hatasi_medyan_%": 1.5197752951736032,
+  "mlp_kutle_orani_aralik": [
+   0.9990261178745523,
+   0.9999912895055085
+  ],
+  "cnn_iou_medyan": 0.8473198743864849,
+  "cnn_aci_hatasi_medyan_deg": 10.324775358915232,
+  "cnn_logc_R2": 0.9992414618530104,
+  "cnn_c_tahmin_hatasi_medyan_%": 1.6841194968527484,
+  "cnn_kutle_orani_aralik": [
+   0.9990261178745523,
+   0.9999912895055085
+  ],
+  "cnn_fizik_iou_medyan": 0.7633813405746281,
+  "cnn_fizik_aci_hatasi_medyan_deg": 11.684580383174431,
+  "cnn_fizik_logc_R2": 0.9995163954114393,
+  "cnn_fizik_c_tahmin_hatasi_medyan_%": 1.3558139058378438,
+  "cnn_fizik_kutle_orani_aralik": [
+   0.9990261178745523,
+   0.9999912895055085
+  ]
+ },
+ "zaman": {
+  "optimizasyon_medyan_s": 55.99600024999927,
+  "mlp_cikarim_medyan_s": 0.002501249997294508,
+  "cnn_cikarim_medyan_s": 0.004938449994369876,
+  "cnn_fizik_cikarim_medyan_s": 0.004923550004605204,
+  "fea_dogrulama_medyan_s": 0.041240149999794085
+ },
+ "veri_belirsizligi": {
+  "cfrp": {
+   "aci_farki_medyan_deg": 14.617115994830861,
+   "iou_medyan": 0.758985200845666,
+   "en_yakin_%25_mesafe_esigi": 0.029917503457142367,
+   "en_yakin_%25_aci_farki_medyan_deg": 14.883255322663123,
+   "en_yakin_%25_iou_medyan": 0.7334437086092715
+  },
+  "gfrp": {
+   "aci_farki_medyan_deg": 12.211859502934505,
+   "iou_medyan": 0.8200236110721516,
+   "en_yakin_%25_mesafe_esigi": 0.028192261261435158,
+   "en_yakin_%25_aci_farki_medyan_deg": 12.865356100258705,
+   "en_yakin_%25_iou_medyan": 0.827027027027027
+  }
+ }
+}

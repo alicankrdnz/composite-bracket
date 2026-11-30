@@ -2,8 +2,11 @@
 
 ρ_k = H cumprod(σ(z))_k,  H_ij ∝ max(0, r − |x_i − x_j|) yalnızca aktif j üzerinden (Bruns & Tortorelli).
 Sürekli açı: (ã, b̃) = H (a, b),  (cos 2θ, sin 2θ) = (ã, b̃)/‖(ã, b̃)‖.
+İsteğe bağlı Heaviside projeksiyonu (β > 0): ρ̄ = [tanh βη + tanh β(ρ̃ − η)] / [tanh βη + tanh β(1 − η)], η = 0.5.
 """
 from __future__ import annotations
+
+import math
 
 import numpy as np
 import scipy.sparse as sp
@@ -50,12 +53,16 @@ class DirectField(nn.Module):
         self.angle = nn.Parameter(torch.randn(*shape, generator=g, dtype=DTYPE)) if shape else None
         self.angle_head = None
         self.last_rho_logits = None
+        self.beta = 0.0
 
     def smooth(self, v: torch.Tensor) -> torch.Tensor:
         return torch.sparse.mm(self.H, v.reshape(v.shape[0], -1)).reshape(v.shape)
 
     def forward(self, x: torch.Tensor | None = None, temperature: float = 1.0):
         rho = self.smooth(torch.cumprod(torch.sigmoid(self.z), dim=-1))
+        if self.beta > 0:
+            b, eta = self.beta, 0.5
+            rho = (math.tanh(b * eta) + torch.tanh(b * (rho - eta))) / (math.tanh(b * eta) + math.tanh(b * (1 - eta)))
         if self.mode == "continuous":
             ab = self.smooth(self.angle)
             norm = torch.sqrt((ab * ab).sum(-1) + 1e-12)

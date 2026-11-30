@@ -59,3 +59,17 @@ def test_direct_optimization_decreases_compliance_and_meets_mass():
     h = res.history
     assert h.compliance[-1] < 0.5 * h.compliance[0]
     assert abs(h.mass_ratio[-1] - 1.0) < 0.02
+
+
+def test_heaviside_projection_keeps_order_and_sharpens():
+    prob = make_lbracket(SMALL)
+    f = DirectField(prob, 4, 0.3, "continuous", radius=2.5, seed=3)
+    with torch.no_grad():
+        f.z.mul_(4.0)
+        r0, _ = f()
+        f.beta = 16.0
+        r1, _ = f()
+    assert torch.all(r1[:, 1:] <= r1[:, :-1] + 1e-15)
+    gray = lambda r: (4 * r * (1 - r)).mean().item()
+    assert gray(r1) < gray(r0)
+    assert torch.allclose(((r0 > 0.5) == (r1 > 0.5)).double().mean(), torch.tensor(1.0, dtype=r0.dtype))

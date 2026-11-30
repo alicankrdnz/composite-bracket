@@ -34,10 +34,13 @@ def test_preset_matches_saved_run(path, cfg):
         st["dmo_interp"] = "stress" if used else now["stress"]["dmo_interp"]
     if st is not None and "lr_factor" not in st:
         st["lr_factor"] = 1.0
-    for sec, key in (("geometry", "load_angle_deg"), ("optim", "parametrization"), ("optim", "filter_radius")):
+    defaults = {"load_angle_deg": 0.0, "parametrization": "nn", "filter_radius": 2.5, "beta_max": 0.0,
+                "beta_start": 100, "beta_every": 40}
+    for sec, key in (("geometry", "load_angle_deg"), ("optim", "parametrization"), ("optim", "filter_radius"),
+                     ("optim", "beta_max"), ("optim", "beta_start"), ("optim", "beta_every")):
         if key not in saved[sec]:
             saved[sec][key] = now[sec][key]
-            assert now[sec][key] == {"load_angle_deg": 0.0, "parametrization": "nn", "filter_radius": 2.5}[key]
+            assert now[sec][key] == defaults[key]
     if "mass_mode" not in saved["optim"]:
         assert now["optim"]["mass_mode"] == "al"
         del now["optim"]["mass_mode"]

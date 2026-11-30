@@ -1,0 +1,13 @@
+epoch    0  eğitim 1.01620  doğrulama 0.26905
+epoch   25  eğitim 0.08824  doğrulama 0.08974
+epoch   50  eğitim 0.08607  doğrulama 0.08836
+epoch   75  eğitim 0.08478  doğrulama 0.08761
+epoch  100  eğitim 0.08394  doğrulama 0.08727
+epoch  125  eğitim 0.08338  doğrulama 0.08699
+epoch  150  eğitim 0.08299  doğrulama 0.08692
+epoch  175  eğitim 0.08261  doğrulama 0.08634
+epoch  200  eğitim 0.08213  doğrulama 0.08648
+epoch  225  eğitim 0.08182  doğrulama 0.08657
+epoch  250  eğitim 0.08161  doğrulama 0.08652
+epoch  275  eğitim 0.08149  doğrulama 0.08642
+bitti: mlp, 288 epoch, en iyi 227, 22.8 dk
