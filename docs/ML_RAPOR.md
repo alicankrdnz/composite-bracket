@@ -12,8 +12,11 @@ Tablolardaki tüm compliance (c) değerleri, ağın ürettiği tasarımın **iki
 - **Görev.** (φ, m, malzeme) → optimum katman ve fiber açısı alanları + compliance. Test: 100 görülmemiş örnek, her tahmin ikilenip **saf FEA** ile analiz edildi.
 - **Compliance tahmini başarılı.** Ağın log c başlığı test kümesinde malzeme başına R² = 0.989–0.998, medyan hata %1.1–2.0. (İki malzeme birleştirilince R² = 0.999 çıkar; bu değer malzemeler arası ~5 katlık farktan şişer ve kullanılmamalıdır.) Tahmin 5 ms, bir optimizasyon 56 s.
 - **Düz MSE ile tasarım tahmini başarısız.** MLP ve CNN'in tasarımları optimumdan medyan %14 daha esnek, en kötü durumda 4.5 kat. Öğrenmesiz "en yakın komşu" taban çizgisi (medyan 1.010) ikisinden de iyi. Sebep ölçüldü: veride neredeyse aynı girdiler farklı yerel optimumlara gidiyor (açı farkı 12–15°, IoU 0.73–0.83). MSE ise bu optimumların ortalamasını öğreniyor.
-- **Fizik kayıplı ince ayar sorunu çözdü.** Diferansiyellenebilir FEA kaybın içine konarak CNN, verideki tasarımları kopyalamak yerine doğrudan rijitlik için eğitildi. Test kümesinde medyan c / c_opt = **0.976** (CFRP 0.988, GFRP 0.961), en kötü 1.061. Ağ, örneklerin %79'unda veri setini üreten optimizer'dan, %86'sında en yakın komşudan **daha rijit** tasarım üretti (Wilcoxon p ≈ 10⁻¹⁵, medyan için %95 bootstrap aralığı [0.966, 0.984]).
-- **Artefakt değil.** Tasarımlar 100×100 ve 200×200 mesh'e inceltilip yeniden analiz edildi. Medyan oran 0.976 → 0.975 → 0.975, değişmedi (§7.3).
+- **Fizik kayıplı ince ayar sorunu çözdü.** Diferansiyellenebilir FEA kaybın içine konarak CNN, verideki tasarımları kopyalamak yerine doğrudan rijitlik için eğitildi. Kopuk tasarımlar kayboldu (en kötü 1.061). Sonuç malzemeye ve kütleye göre farklı (§7.2):
+  - **GFRP:** medyan c / c_opt = **0.961** (%95 GA [0.951, 0.968]); 44 örneğin 42'sinde optimizer'dan daha rijit (Wilcoxon p = 8·10⁻¹²). Kazanç her kütle rejiminde var.
+  - **CFRP:** medyan **0.988** (%95 GA [0.984, 0.998]); 56 örneğin 37'sinde daha rijit (Wilcoxon p = 0.0016, işaret testi p = 0.022). Kazanç **yalnız düşük kütlede**: m < 0.225'te medyan 0.960 (16/18), m ≥ 0.225'te 0.998 (21/38, yazı-turadan farksız), m ≥ 0.26'da 1.004.
+  - İki malzemenin birleşik medyanı (0.976) test kümesindeki 56/44 karışıma bağlıdır ve fiziksel bir parametreyi tahmin etmez; raporlanmamalıdır.
+- **Artefakt değil.** Tasarımlar 100×100 ve 200×200 mesh'e inceltilip yeniden analiz edildi. Medyan oran CFRP'de 0.988 → 0.986 → 0.986, GFRP'de 0.961 → 0.960 → 0.960; değişmedi (§7.3). Bu test dama tahtası gibi sayısal artefaktları eler, ama ağın veri setindeki 5 mm'lik en küçük ölçek kısıtına tabi olmamasının etkisini elemez (§7.2).
 - **CFRP – GFRP.**
   - Aynı kütlede GFRP 4.4–4.9 kat esnek. Değer, kuramsal "tam fiber yönlü" (5.31) ve "quasi-izotropik" (4.16) sınırları arasında.
   - Fiber yönü optimizasyonunun QI'ye göre kazancı CFRP'de 2.28×, GFRP'de 1.87×.
@@ -97,11 +100,22 @@ GFRP'deki daha az dağınıklık, malzemenin daha az anizotrop olmasıyla (E1/E2
 
 Test kümesi, 100 görülmemiş örnek, saf FEA. Oran c / c_opt, medyan [en kötü]:
 
-| Yöntem | CFRP (56) | GFRP (44) | Hepsi | ≤ %5 içinde |
+| Yöntem | CFRP (56) | GFRP (44) | ≤ %5 içinde |
+|---|---|---|---|
+| En yakın komşu (öğrenmesiz) | 1.009 [1.098] | 1.011 [1.053] | %96 |
+| MLP (MSE) | 1.150 [4.23] | 1.046 [4.28] | %23 |
+| CNN (MSE) | 1.150 [4.42] | 1.039 [4.48] | %25 |
+
+Bu dağılımlar sağa çok çarpık; medyan ve en kötü değer kuyruğu gizler. CFRP'de iki MSE modeli aynı medyana sahip,
+ama kuyrukları çok farklı:
+
+| CFRP | p75 | p90 | ortalama ± ss | c / c_opt > 2 |
 |---|---|---|---|---|
-| En yakın komşu (öğrenmesiz) | 1.009 [1.098] | 1.011 [1.053] | 1.010 | %96 |
-| MLP (MSE) | 1.150 [4.23] | 1.046 [4.28] | 1.130 | %23 |
-| CNN (MSE) | 1.150 [4.42] | 1.039 [4.48] | 1.142 | %25 |
+| MLP (MSE) | 1.18 | 1.38 | 1.27 ± 0.49 | 2 / 56 |
+| CNN (MSE) | 1.19 | 3.10 | 1.44 ± 0.77 | 7 / 56 |
+
+Yük yolu kopuk (c / c_opt > 2) tasarımların hepsi düşük kütlede (m < 0.19). GFRP'de oran ile m arasında
+Spearman ρ = −0.81.
 
 | Ölçüt (test) | MLP | CNN |
 |---|---|---|
@@ -152,20 +166,60 @@ L = (1/B) Σ_b c_p(ρ̂_b, θ̂_b) / c_opt,b + 0.1 · L_MSE(ρ, θ) + 0.1 · L_M
 
 ### 7.2 Sonuçlar (test kümesi, saf FEA)
 
-| | CFRP | GFRP | Hepsi |
-|---|---|---|---|
-| CNN (MSE) | 1.150 | 1.039 | 1.142 |
-| **CNN (fizik ayarlı)** | **0.988** | **0.961** | **0.976** |
-| En kötü örnek | 1.061 | 1.022 | 1.061 |
-| Optimizer'dan daha rijit (c < c_opt) | %66 | %95 | %79 |
-| En yakın komşudan daha rijit | %77 | %98 | %86 |
-| log c başlığı R² / medyan hata | 0.996 / %1.5 | 0.998 / %1.1 | — / %1.4 |
+| | CFRP (56) | GFRP (44) |
+|---|---|---|
+| CNN (MSE), medyan | 1.150 | 1.039 |
+| **CNN (fizik ayarlı), medyan** | **0.988** | **0.961** |
+| %95 bootstrap GA (medyan) | [0.984, 0.998] | [0.951, 0.968] |
+| En kötü örnek | 1.061 | 1.022 |
+| Optimizer'dan daha rijit (c < c_opt) | 37/56 (%66) | 42/44 (%95) |
+| Optimuma karşı: Wilcoxon p / işaret testi p | 0.0016 / 0.022 | 8·10⁻¹² / 1·10⁻¹⁰ |
+| En yakın komşudan daha rijit | %77 (p = 2·10⁻⁷) | %98 (p = 2·10⁻¹³) |
+| log c başlığı R² / medyan hata (c_opt'a göre) | 0.996 / %1.5 | 0.998 / %1.1 |
 
-- Fizik ayarlı model ile en yakın komşu arasındaki fark, eşleştirilmiş Wilcoxon testinde p ≈ 10⁻¹⁵ (n = 100).
-- Fizik ayarlı modelin medyanı için %95 bootstrap aralığı [0.966, 0.984].
+İki malzeme bilerek birleştirilmedi. Birleşik medyan 0.976 ve aralığı [0.966, 0.984] ne CFRP'nin (0.988) ne
+GFRP'nin (0.961) medyanını içerir; yalnızca test kümesindeki 56/44 karışımı yansıtır. Bu raporun ilk sürümünde
+özetteki "p ≈ 10⁻¹⁵" değeri en yakın komşuya karşıydı, optimuma karşı değil; optimuma karşı değerler tablodadır.
+
+**Kütle rejimi (raporun ilk sürümünde yoktu).** CFRP'de ağın oranı kütle oranı m ile güçlü biçimde artar
+(Spearman ρ = +0.66, p = 3·10⁻⁸; |φ| ile ilişki yok). GFRP'de ilişki daha zayıftır (m ile ρ = +0.45, |φ| ile
++0.45) ve ağ her rejimde kazanır:
+
+| c_cnn_fizik / c_opt, medyan (kazanma) | m < 0.225 | m ≥ 0.225 | m ≥ 0.25 | m ≥ 0.26 |
+|---|---|---|---|---|
+| CFRP | 0.960 (16/18, p = 0.001) | 0.998 (21/38, p = 0.63) | 1.001 (12/26) | 1.004 (7/20) |
+| GFRP | 0.943 (19/21) | 0.967 (23/23) | 0.967 (22/22) | 0.975 (16/16) |
+
+Yani CFRP'de "ağ optimizer'ı geçiyor" sonucu **yalnız ince (düşük kütleli) tasarımlar için** geçerlidir; yüksek
+kütlede, çok katmanlı rejimde ağ optimizer'la aynı düzeydedir, en yüksek kütlede biraz geridedir.
+
+Ayrıca bölme tabakasız yapıldığı için CFRP test örneklerinin 38/56'sı m ≥ 0.225 yarısına düştü (beklenen 28;
+iki yanlı binom p = 0.011). Bu ilişki yüzünden CFRP test medyanı ağın aleyhine kaymıştır; m'ye göre dengeli bir
+test kümesinde CFRP medyanı muhtemelen daha düşük çıkardı. Bu düzeltilmedi, yalnızca belirtiliyor.
 - Doğrulama eğrisi (`ogrenme_egrileri.png`, sağ) 30. epoch'ta hâlâ yavaşça iniyordu (0.967). İnce ayar tam yakınsamadı; daha uzun eğitim muhtemelen bir miktar daha kazandırır.
 
-**Ağ nasıl optimizer'ı geçiyor?** Verideki her tasarım, tek bir problem için 300 iterasyonluk yerel bir aramanın sonucudur ve %21–27 tohum yayılımı olan bir manzarada bir yerel optimumdur. Fizik kaybıyla eğitilen tek ağ ise 800 problemi aynı ağırlıklarla çözmek zorundadır. Komşu problemlerin gradyanları ortak bir tasarım ailesine çekilir. Topolojideki dağınık kalın yamalar kaybolur ve çubuklar süreklileşir (`test_ornekleri_cnn_fizik.png`). Ana çalışmadaki "NN parametrizasyonu" ile benzer bir düzenlileştirme etkisi var, ama burada problemler arası paylaşım da ekleniyor.
+**Ağ neden optimizer'ı geçebiliyor? Üç açıklama, hiçbiri ayrı ayrı test edilmedi:**
+1. **Referans gürültülü.** c_opt, tek tohumlu, 300 iterasyonluk yerel bir aramanın sonucudur. Hiç öğrenmeyen
+   en yakın komşu bile 100 örneğin 34'ünde (CFRP 20/56, GFRP 14/44) o noktanın kendi c_opt'unu geçer; yani
+   c_opt'ta yukarı yönlü ~%1–3'lük bir optimizasyon gürültüsü vardır. Kazancın bir kısmı bu gürültüdür.
+2. **Daha geniş tasarım uzayı (karıştırıcı).** Veri setindeki tasarımlar r = 5 mm yoğunluk ve açı filtresiyle,
+   yani bir en küçük ölçek kısıtıyla üretildi; ağın çıktısında böyle bir kısıt yok. 200 × 200 mesh testi (§7.3)
+   dama tahtası artefaktını eler, ama gevşetilmiş en küçük ölçeğin etkisini elemez. Kazancın en büyük olduğu
+   ince çubuklu düşük kütle rejimi, bu açıklamayla uyumludur.
+3. **Problemler arası paylaşım (varsayım).** Tek ağ 800 problemi aynı ağırlıklarla çözer; komşu problemlerin
+   gradyanları ortak bir tasarım ailesine çekebilir. Topolojideki dağınık kalın yamalar kaybolur ve çubuklar
+   süreklileşir (`test_ornekleri_cnn_fizik.png`).
+
+Bunları ayırmak için gereken deneyler (ağ çıktısına aynı r = 5 mm filtreyle ince ayar, çok tohumlu referans
+optimizasyonu) yapılmadı (§9).
+
+**log c başlığı kendi tasarımına göre yanlı.** İnce ayar sırasında log c başlığı, veri setinin etiketine
+(ln c_opt) göre eğitilmeye devam etti. Sonuç olarak başlık c_opt'u yansız tahmin eder (medyan −%0.1), ama ağın
+**kendi** tasarımının gerçek c'sini sistematik olarak fazla tahmin eder: GFRP'de 44 örneğin 43'ünde, medyan
++%4.2; CFRP'de 34/56, medyan +%0.8. φ taramasında (`tarama.csv`) bu sapma GFRP'de 25/25 noktada (medyan +%4.2,
+en çok +%7.6), CFRP'de 20/25 noktada (medyan +%2.9) görülür. Aşama 1'deki MLP ise CFRP'de c_opt'u sistematik
+olarak düşük tahmin eder (46/56, medyan −%1.7, p = 6·10⁻⁶). Ağın c tahmini bu yüzden "kendi tasarımının
+rijitliği" olarak kullanılmamalıdır.
 
 Bu, ağın **veriden farklı** tasarımlar ürettiğini de gösteriyor:
 - Gerçek tasarımla topoloji IoU'su 0.85'ten 0.76'ya düştü.
@@ -181,11 +235,11 @@ Yani fizik ayarlı ağ, veri setinin optimumlarını taklit etmiyor. Kendi için
 
 Medyan c / c_opt:
 
-| Mesh | CNN (fizik) | CNN (MSE) | En yakın komşu |
+| Mesh | CNN (fizik), CFRP / GFRP | CNN (MSE), CFRP / GFRP | En yakın komşu, CFRP / GFRP |
 |---|---|---|---|
-| 50 × 50 | 0.976 | 1.142 | 1.010 |
-| 100 × 100 | 0.975 | 1.141 | 1.010 |
-| 200 × 200 | 0.975 | 1.140 | 1.010 |
+| 50 × 50 | 0.988 / 0.961 | 1.150 / 1.039 | 1.009 / 1.011 |
+| 100 × 100 | 0.986 / 0.960 | 1.148 / 1.039 | 1.010 / 1.010 |
+| 200 × 200 | 0.986 / 0.960 | 1.151 / 1.040 | 1.010 / 1.010 |
 
 - Örnek bazında oran değişimi (200/50): medyan 0.997, aralık 0.981–1.015.
 - 200 × 200'de fizik ayarlı CNN örneklerin %85'inde optimumdan daha rijit.
@@ -243,9 +297,10 @@ Tablonun her satırı aynı yöne işaret ediyor: **CFRP'yi öğrenmek daha zor.
 - **Optimizer'ı geçmek, "global optimumu bulmak" demek değil.** c_opt, veri setini üreten 300 iterasyonluk yerel optimizasyonun sonucu. Daha uzun koşturulan ya da farklı başlatılan bir optimizer ağı geçebilir. İddia edilen şu: bu veri setinin optimumlarından daha iyi tasarımlar, 5 ms'de ve görülmemiş problemlerde üretiliyor.
 - **Fizik ince ayarı FEA çağırır.** Eğitim maliyeti: veri 15.7 CPU-saat + MSE eğitimi + 44 dk ince ayar. Ancak eğitimden sonra tahmin FEA'sızdır. Doğrulama için bir FEA çözümü 0.04 s sürer.
 - **Doğrulama kümesi model seçiminde kullanıldı** (MSE'de erken durdurma, fizikte en iyi epoch). Bu yüzden tüm hükümler yalnızca test kümesinden verildi.
-- **Tek tohum.** Bölme ve ağ başlatma tek tohumla yapıldı. Test kümesindeki 100 örneğin dağılımı (bootstrap aralığı) raporlandı, ama farklı bölmelerle tekrar yapılmadı.
+- **Tek bölme, tek tohum.** Bölme ve ağ başlatma tek tohumla yapıldı. Raporlanan bootstrap aralıkları yalnızca 100 test noktasının örnekleme belirsizliğini ölçer; bölme ve başlatma tohumundan gelen varyansı sıfır varsayar. Bölme tabakasız yapıldı: CFRP test örnekleri yüksek kütleye kaydı (38/56, p = 0.011). Tabakalı bölme (malzeme × kütle) ve 2B uzayda Latin hiperküp/Sobol örneklemesi daha doğru olurdu.
+- **Yapılmayan kontrol deneyleri.** Bulguları kesinleştirmek için planlanan ama yapılmayan deneyler: (1) ağ çıktısına veri setindekiyle aynı r = 5 mm filtre uygulanarak ince ayar (kazancın filtresiz tasarım uzayından gelip gelmediği); (2) MLP'ye de fizik ince ayarı (2 × 2 tam faktöriyel; şu an sonuç bir CNN üstünlüğü değil, yalnız fizik kaybının etkisidir); (3) log c başlığının ağın kendi tasarımlarının FEA değerine göre yeniden eğitilmesi; (4) tabakalı bölmelerle çok tohumlu tekrar.
 - **İnterpolasyon aralığı.** φ ∈ [−60°, 60°] ve m ∈ [0.15, 0.30] dışında model denenmedi; aralık dışında güvenilmemeli.
-- **İnce ayar tam yakınsamadı** (§7.2). MLP'ye fizik ince ayarı uygulanmadı; CNN'in evrişim ön bilgisi tercih edildi.
+- **İnce ayar tam yakınsamadı** (§7.2).
 
 ## 10. Yeniden üretim
 

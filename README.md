@@ -122,7 +122,8 @@ Ayrıntılar ve sınırlamalar RAPOR'dadır; başarısız durumlar da raporlanm�
   geride tasarım üretiyor (< 1 s); basit sürüm eksik öğrendi, yüksek frekanslı sürüm ezberledi (RAPOR §6.8).
 - **Veri güdümlü model (ML_RAPOR):** MSE ile eğitilen ağ compliance'ı malzeme başına R² = 0.99+ ile tahmin ediyor, ama
   tasarımları en yakın komşudan kötü (veride çok-modlu optimumlar). Diferansiyellenebilir FEA ile fizik
-  kayıplı ince ayardan sonra görülmemiş 100 test probleminde medyan c / c_optimum = 0.976; sonuç
+  kayıplı ince ayardan sonra görülmemiş test problemlerinde medyan c / c_optimum GFRP'de 0.961, CFRP'de 0.988
+  (CFRP'de kazanç yalnız düşük kütlede; ML_RAPOR §7.2); sonuç
   200×200 mesh'te de korunuyor.
 
 ## Kaynak

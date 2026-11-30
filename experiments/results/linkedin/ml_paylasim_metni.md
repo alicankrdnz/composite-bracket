@@ -1,20 +1,13 @@
-Kompozit braket projemin ikinci aşaması: kendi FEA verimle makine öğrenmesi. Karbon fiber ve cam elyafı yine karşılaştırdım.
+Parça, bir duvara bağlı L şeklinde bir taşıyıcı. Amaç, belirli bir ağırlıkla en az esneyen, yani en rijit tasarımı bulmak. Bunun için mühendislikte kullanılan sonlu elemanlar hesabını sıfırdan kendim yazdım. Program hem malzemenin nereye konacağına hem de liflerin hangi yöne döneceğine karar veriyor. Sorun şu: yükün yönü ya da parçanın ağırlığı biraz değişince bütün hesabı baştan yapmak gerekiyor ve her seferinde yaklaşık bir dakika sürüyor.
 
-İlk aşamada sonlu elemanlar çözücüsünü sıfırdan yazmış, L-braketin şeklini ve fiber yönlerini birlikte optimize etmiştim. Ama her yeni yük durumu için optimizasyon baştan koşuyor ve yaklaşık 1 dakika sürüyor.
+Bu yüzden şunu denedim: Önce kendi yazdığım hesap programıyla 1000 farklı durum için en iyi tasarımları ürettim. Sonra bu örneklerle bir yapay sinir ağı eğittim. Amaç, ağın yeni bir durum için en iyi tasarımı hesap yapmadan, bir bakışta tahmin etmesiydi.
 
-Bu kez sorduğum soru şuydu: yük yönü, kütle ve malzeme verildiğinde, optimizasyon yapmadan optimum tasarımı bir sinir ağı tahmin edebilir mi?
+İlk deneme beklediğim gibi gitmedi. Ağ, parçanın ne kadar esneyeceğini çok iyi tahmin ediyordu ama çizdiği tasarımlar zayıftı. Bazılarında yükü taşıyan kollar kopuktu. Sebebi ilginçti: Birbirine çok benzeyen durumlar için bilgisayar bazen birbirinden oldukça farklı ama neredeyse eşit derecede iyi tasarımlar bulmuştu. Ağ bunların ortasını bulmaya çalışınca ikisine de benzemeyen, daha kötü bir şey çiziyordu.
 
-🔹 Veri: Kendi çözücümle 1000 farklı problem için optimum tasarım ürettim (~16 CPU-saat).
-🔹 İlk deneme başarısız oldu. Klasik yöntemle (MSE) eğitilen ağ, rijitliği %1.5 hatayla tahmin etti. Ama ürettiği tasarımlar optimumdan %14 daha esnekti, bazıları 4 kat. "En yakın örneği kopyala" gibi öğrenmesiz bir yöntem bile daha iyiydi. Sebebi: veride neredeyse aynı problemler farklı yerel optimumlara gidiyor, ağ da bunların ortalamasını öğreniyor.
-🔹 Çözüm: Diferansiyellenebilir FEA'yı doğrudan kayıp fonksiyonuna koydum. Ağ, veriyi taklit etmek yerine "rijit ol" diye eğitildi.
-🔹 Sonuç: Hiç görmediği 100 problemde ağın tasarımları, veri setini üreten optimizasyondan medyan %2.4 daha rijit. Tasarım 1 dakika yerine 5 ms'de çıkıyor. Bunun sayısal bir artefakt olmadığını görmek için tasarımları 16 kat daha fazla elemanlı (200×200) bir mesh'te yeniden analiz ettim; sonuç değişmedi.
+Çözüm olarak ağa "örneklere benze" demek yerine "rijit ol" demeyi öğrettim. Eğitim sırasında ağın her çizdiği tasarım fiziksel olarak test ediliyor ve ağ bu sonuca göre kendini düzeltiyordu. Örnekler yine kullanıldı, ama artık bir başlangıç noktası ve yön göstericiydi. Sonuçta ağ, hiç görmediği durumlarda örnekleri üreten bilgisayar hesabıyla aynı düzeyde ya da biraz daha rijit tasarımlar çizdi: cam elyafta neredeyse her durumda biraz daha iyi, karbon fiberde yalnızca hafif ve ince tasarımlarda daha iyi, ağır tasarımlarda ise başa baş. Üstelik bir dakika yerine 5 milisaniyede. Bunun bir hesap hatası olmadığından emin olmak için tasarımları 16 kat daha sık bir hesap ızgarasında yeniden hesapladım; sonuç değişmedi.
 
-Karbon fiber ve cam elyaf karşılaştırması:
-• Aynı kütlede cam elyaf braket ~4.8 kat daha esnek. Bu değer, kuramsal "tamamen fiber yönlü" (5.3) ve "quasi-izotropik laminat" (4.2) sınırlarının arasında.
-• Fiber yönü optimizasyonu karbon fiberde çok daha önemli. ~10°'lik bir açı hatası karbon fiberde rijitliğin %19'una, cam elyafta %2'sine mal oluyor.
+Malzeme tarafında da net bir tablo çıktı. Aynı ağırlıkta cam elyaf parça, karbon fiberden yaklaşık 4.8 kat daha kolay esniyor. Karbon fiberde liflerin yönü çok daha kritik: liflerin 10 derece kadar yanlış dönmesi karbon fiberde esnemeye karşı direncin beşte birini götürürken, cam elyafta neredeyse fark etmiyor.
 
-Sınırlar: tek geometri, 2B model, kırılma kısıtı yok. "Optimizasyonu geçmek" global optimumu bulmak demek değil. Hepsi raporda yazıyor.
+Bu çalışma tek bir parça şekliyle ve iki boyutlu bir modelle sınırlı, kırılma da hesaba katılmadı. Ağın tasarımları bulunabilecek en iyi tasarım değil; yalnızca örnekleri üreten hesapla kıyaslandı. Ayrıntılar, kod ve rapor ilk yorumda.
 
-Kod, testler ve rapor ilk yorumda.
-
-#kompozit #topolojioptimizasyonu #makineöğrenmesi #sonluelemanlar #FEA #PyTorch #mühendislik
+#kompozit #makineöğrenmesi #mühendislik #karbonfiber #yapayzeka
