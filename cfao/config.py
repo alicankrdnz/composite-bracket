@@ -126,7 +126,10 @@ class OptimConfig:
 
 @dataclass
 class StressConfig:
-    """Tsai-Wu kısıtı (SPEC §5). corner_radius ve exclude_load_radius mm; kısıt SF·S ≤ 1."""
+    """Tsai-Wu kısıtı (SPEC §5). corner_radius ve exclude_load_radius mm; kısıt SF·S ≤ 1.
+    points: kısıtta gerilmenin okunduğu nokta(lar), "center" (eleman merkezi) veya "gauss" (2×2 Gauss, hepsi
+    P-norm'a girer). Raporlanan Tsai-Wu sayıları (failure_report) her zaman Gauss noktalarının en büyüğüdür.
+    Kayıtlı Tsai-Wu koşuları "center" ile yapıldı; varsayılan bu yüzden "center" (tekrar üretilebilirlik)."""
     enabled: bool = False
     q: float = 0.5
     P: float = 8.0
@@ -139,6 +142,7 @@ class StressConfig:
     exclude_load_radius: float = 3.0
     dmo_interp: str = "index"
     lr_factor: float = 1.0
+    points: str = "center"
 
 
 @dataclass

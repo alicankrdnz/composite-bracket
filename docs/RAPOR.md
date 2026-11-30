@@ -9,15 +9,16 @@ Tablolardaki tüm sayılar, keskinleştirilmiş (ikili ρ, ayrık modda tek aç�
 ## 1. Özet
 
 - **Model.** Q4 ortotropik membran elemanlı, adjoint duyarlılıklı, PyTorch içinde diferansiyellenebilir bir FEA çözücüsü yazıldı; ticari çözücü yok. Tasarım alanları (katman varlığı ρ_k, fiber açısı θ_k) bir sinir ağının çıktısıdır (TOuNN tarzı); optimize edilen şey ağın ağırlıklarıdır.
-- **Doğrulama.** 118 otomatik test geçiyor: konsol kirişte Timoshenko'ya ikinci mertebe yakınsama, patch testi, rijit cisim modları, tüm gradyanlar için `gradcheck`, tam L-braket üzerinde Taylor kalan testi (eğim 2.00). Koşular bit düzeyinde tekrar üretilebilir.
+- **Doğrulama.** 141 otomatik test geçiyor (ML çalışmasınınkiler dahil): konsol kirişte Timoshenko'ya ikinci mertebe yakınsama, patch testi, rijit cisim modları, tüm gradyanlar için `gradcheck`, tam L-braket üzerinde Taylor kalan testi (eğim 2.00). Koşular bit düzeyinde tekrar üretilebilir.
 - **Hipotez referansa bağlı.**
   - **Sabit 0° laminata göre:** fiber yönü optimizasyonunun rijitlik kazancı CFRP'de **6.3–8.1×** (medyan 6.8), GFRP'de **2.7–3.4×** (medyan 3.0). Aralıklar 3 × 3 tohum çiftinin tamamından gelir ve örtüşmez; E1/E2 oranı sırasıyla 17.6 ve 4.7. Bu referansla hipotez doğrulanıyor.
   - **Quasi-izotropik (QI) laminata göre:** kazanç iki malzemede aynı (medyan 1.76 ve 1.83, aralıklar örtüşüyor). Bu referansla hipotez doğrulanmıyor. Teorik üst sınır E1/E_QI (2.60 ve 2.04) iki malzemede E1/E2'den çok daha az farklı olduğu için bu beklenir (§5.3).
 - **Ayrık açılar sürekliden kötü değil.** c(ayrık)/c(sürekli) oranı 0.84–1.14 (medyan ≈ 1). Kuramsal olarak sürekli mod en az ayrık kadar iyi olmalıdır; aradaki fark, sürekli açı probleminin çok sayıda yerel optimumu olduğunu gösterir (tohum yayılımı %21–27).
 - **Tsai-Wu kısıtı (güvenlik katsayısı 1.5).**
-  - CFRP + sürekli açı: h = 1 mm mesh'te sağlandı (SF·S = 0.986), compliance bedeli %21.
-  - **Ancak bu sonuç mesh'ten bağımsız değildir.** Aynı tasarım h = 0.25 mm'de analiz edilince SF·S = 1.96 çıkar. İç köşe ve basamaklı (voksel) sınırlar lineer elastisitede gerilme tekilliği üretir; S mesh inceldikçe büyür (§7.1).
-  - GFRP'de ve ayrık açı modunda kısıt hiçbir koşuda sağlanmadı (§5.5, §7.2).
+  - **Düzeltme.** İlk sürüm gerilmeyi eleman merkezinde okuyordu; merkez, tek eleman inceliğindeki çubuklarda eğilme gerilmesini görmez (§3.5). Tüm sayılar 2×2 Gauss noktalarında yeniden hesaplandı. İlk sürümdeki "CFRP'de sağlandı (SF·S = 0.986)" sonucu bu okumayla **geçersiz**: aynı tasarımda SF·S = 1.46.
+  - Kısıt da Gauss noktalarında okunarak CFRP + sürekli açı yeniden optimize edildi: h = 1 mm'de **sağlandı (SF·S = 0.951)**, ama compliance bedeli %21 değil **%68** (§5.4).
+  - **Bu sonuç da mesh'ten bağımsız değildir.** Aynı tasarım h = 0.5 mm'de SF·S = 1.53, h = 0.25 mm'de 2.56 verir. İç köşe ve basamaklı (voksel) sınırlar lineer elastisitede gerilme tekilliği üretir; S mesh inceldikçe büyür (§7.1).
+  - GFRP'de ve ayrık açı modunda kısıt hiçbir koşuda sağlanmadı; Gauss kısıtlı GFRP koşusu ~370. iterasyonda kararsızlaşıp çöktü (§5.4, §5.5, §7.2).
 - **ML bileşeni.** Ağ bir regresyon modeli değildir; R² gibi bir uyum ölçüsü tanımsızdır (§6.1). Bunun yerine şunlar ölçüldü:
   - temsil hatası (gri–keskin c farkı),
   - yakınsama,
@@ -77,6 +78,22 @@ Her katman için modifiye SIMP: w(ρ) = ρ_min + (1 − ρ_min) ρ^p.
 - Bu yüzden "değişken katman sayısı" fiilen **yerel laminat kalınlığı** demektir: Σ_k ρ_k × t_ply.
 - Katmanların "sıra"sı yalnızca hangi açının hangi kalınlık payına sahip olduğunu belirler.
 
+**B = 0 varsayımı ve fiziksel yorumu.** Farklı açılı katmanlar simetrik dizilmezse uzama–eğilme bağlaşımı
+oluşur (B ≠ 0). Plaka eğilmeye serbestse düzlem içi rijitlik A değil A* = A − B D⁻¹ B olur ve
+belirgin biçimde düşer. Ölçülen örnekler: [0/90] CFRP'de A*₁₁ %59.8, GFRP'de %31.7 düşer; [0/45] CFRP'de %51.7.
+Yalnız A ile hesap bu durumda iyimser olur.
+
+Bu yüzden modeldeki her "katman" **simetrik bir ince katman çifti** olarak yorumlanır. Model katmanı k (kalınlık
+t_ply = 0.125 mm, açı θ_k), orta düzleme göre simetrik iki adet 0.0625 mm'lik θ_k katmanıdır; yerel laminat
+[θ₁/…/θ_m]ₛ dizilimidir. Bu dizilimde:
+- A = Σ_k 2·(t_ply/2)·Q̄(θ_k) = t_ply Σ_k Q̄(θ_k), yani koddaki A ile **birebir aynıdır**;
+- kütle aynıdır;
+- simetri gereği **B = 0** tam olarak sağlanır.
+
+Bu yorumla raporlanan hiçbir sayı değişmez; fakat sonuçlar yalnız bu üretim varsayımı altında geçerlidir.
+0.0625 mm, ticari "ince katman" (thin-ply) prepreg aralığındadır. Simetrik olmayan bir üretimde (ör. tek tek
+0.125 mm'lik farklı açılı katmanlar) rijitlik raporlanandan düşük olur.
+
 ### 3.3 Sinir ağı parametrizasyonu (`network.py`)
 
 Ağ zinciri: (x, y) → Fourier özellikleri γ(x) = [sin 2πBx, cos 2πBx], B ~ N(0, σ²), 64 frekans, σ = 4 → 3 × 64 SiLU MLP → başlıklar.
@@ -102,7 +119,13 @@ Ağ zinciri: (x, y) → Fourier özellikleri γ(x) = [sin 2πBx, cos 2πBx], B ~
 ### 3.5 Tsai-Wu kısıtı (`failure.py`)
 
 **Gerilme hesabı.**
-- Eleman merkezinde ε hesaplanır ve katman eksenine döndürülür; katman gerilmesi σ_k = Q ε_k.
+- ε, B u_e ile hesaplanır ve katman eksenine döndürülür; katman gerilmesi σ_k = Q ε_k.
+- **Okuma noktası (sonradan düzeltildi).** Gün 5–7 optimizasyonları ε'u yalnız eleman merkezinde (ξ = η = 0)
+  okudu. Q4'ün düzlem içi eğilme modunda (u_x ∝ ξη) merkezdeki şekil değişimi sıfırdır; bu yüzden tek eleman
+  inceliğindeki çubuklarda eğilme gerilmesi görülmez. Ölçüm: tek eleman kalınlığında ince bir konsolda merkez
+  okuması gerilmeyi ~0 verirken Gauss noktası kiriş kuramının %95.5'ini verir; 2 ve 4 eleman kalınlıkta
+  merkez okuması da doğrulaşır (`test_failure.py`). **Raporlanan tüm Tsai-Wu sayıları artık 2×2 Gauss
+  noktalarının en büyüğüdür** (`failure_report`); kısıtın kendisi `StressConfig.points` ile seçilir (§5.4).
 - qp-gevşetmesi: σ̃ = ρ^q σ, q = 0.5 < p (Bruggi, 2008).
 
 **Güç oranı.** FI yerine güç oranının tersi S = 1/R:
@@ -144,7 +167,7 @@ Ayrık modda Tsai-Wu kısıtının kök sorunu, düşük T'de açı seçiminin n
 
 ## 4. Doğrulama
 
-Tüm testler `.venv\Scripts\python -m pytest` ile çalışır: 118 test, yaklaşık 30 s. Klasik referans (`test_direct.py`: filtre özellikleri, `gradcheck`) ve koşullu ağ (`test_conditional.py`: φ = 0'da yük bit düzeyinde aynı, koşulsuz ağ yeni seçenekten etkilenmiyor) testleri dahil.
+Tüm testler `.venv\Scripts\python -m pytest` ile çalışır: 141 test, yaklaşık 70 s. Gauss noktası gerilmeleri (`test_failure.py`: merkezin Q4 eğilme modunu görmediği, ince konsolda kiriş kuramıyla uyum, Gauss'lu P-norm `gradcheck`), klasik referans (`test_direct.py`: filtre özellikleri, `gradcheck`) ve koşullu ağ (`test_conditional.py`: φ = 0'da yük bit düzeyinde aynı, koşulsuz ağ yeni seçenekten etkilenmiyor) testleri dahil.
 
 | Kontrol (SPEC §10) | Test / script | Sonuç |
 |---|---|---|
@@ -176,7 +199,7 @@ Tüm testler `.venv\Scripts\python -m pytest` ile çalışır: 118 test, yaklaş
 Şekil A raporun tüm karşılaştırmasını tek grafikte verir. Okuma sırası:
 - **Malzeme.** Her durumda GFRP (turuncu) CFRP'den (mavi) 3–5 kat daha esnek ve daha yüksek gerilmeli.
 - **Açı serbestliği.** sürekli θ ≈ ayrık θ < QI < sabit 0°. CFRP'de sıralama farkı GFRP'den büyük (hipotez, §5.3).
-- **Rijitlik–mukavemet çatışması.** Compliance-only tasarımların hiçbiri SF·S ≤ 1'i sağlamaz. Kısıt eklenince c artar; yalnızca CFRP sürekli θ yeşil bölgeye girer.
+- **Rijitlik–mukavemet çatışması.** Compliance-only tasarımların hiçbiri SF·S ≤ 1'i sağlamaz. Kısıt eklenince c artar. Şekildeki Gün 6 Tsai-Wu koşuları (kısıt merkezde) Gauss okumasıyla hiçbir durumda yeşil bölgeye girmez; giren tek tasarım, kısıtın Gauss noktalarında okunduğu CFRP sürekli θ yeniden koşusudur (§5.4, şekilde yok).
 
 ### 5.2 Compliance-only tasarımlar ve topoloji
 
@@ -221,6 +244,17 @@ Tüm testler `.venv\Scripts\python -m pytest` ile çalışır: 118 test, yaklaş
 - optimize fiber / sabit 0° için **E1/E2** (yük yolunun tamamı fiberlere dik olsaydı): CFRP 17.6, GFRP 4.7;
 - optimize fiber / QI için **E1/E_QI**, E_QI = (U1² − U4²)/U1 (Tsai-Pagano invaryantları): CFRP 2.60, GFRP 2.04.
 
+**QI referansı neyi temsil ediyor?** "QI" modunda her katman, U1–U5 invaryantlarından gelen *yayılmış*
+(homojenleştirilmiş) quasi-izotropik rijitliğe sahiptir. Bu, gerçek bir QI laminatın birim kalınlık başına
+A matrisine eşittir; ancak tek bir 0.125 mm katman QI olamaz. Gerçek bir QI laminat en az [0/±45/90]ₛ gibi
+8 katman (≈ 1 mm) gerektirir. QI tasarımlarının dolu alanının %88–90'ı tek katmandır, yani bu tasarımlar
+o kalınlıkta üretilemez.
+
+Bu referans bu yüzden **ideal bir alt sınır** olarak okunmalı: gerçek QI laminatın kalınlık çözünürlüğü
+olmadan elde edilebilecek en iyi QI rijitliği. Bu idealleştirme QI'yi gerçekte olabileceğinden *güçlü* gösterir;
+dolayısıyla "QI'ye göre kazanç" sayıları (1.76 ve 1.83) **tutucudur**. Gerçek bir QI laminatla kazanç bundan
+küçük değil, büyük olur.
+
 Gözlenen kazanç her iki sınırın da altındadır, çünkü yük yolları her yerde tek eksenli değildir (kesme taşıyan kafes bölgeleri) ve sabit 0° tasarımı yük yollarının bir kısmında fiberleri zaten doğru yönde tutar. Gözlenen kazancın sınıra oranı CFRP'de 6.8/17.6 = 0.39, GFRP'de 3.0/4.7 = 0.64 (sabit 0°); 1.76/2.60 = 0.68 ve 1.83/2.04 = 0.90 (QI). Sabit 0°'ye göre büyük fark çoğunlukla CFRP'nin enine rijitliğinin çok düşük olmasından gelir. Yani hipotez "anizotropi arttıkça yanlış yönlenmiş fiberin cezası artar" biçiminde doğrudur. "Anizotropi arttıkça yönlendirmenin izotropik bir laminata göre kazancı artar" biçiminde ise bu veride doğrulanmaz.
 
 Kanıt gücü sınırlıdır: iki malzeme, bir geometri, üç tohum.
@@ -235,25 +269,35 @@ Kanıt gücü sınırlıdır: iki malzeme, bir geometri, üç tohum.
 
 *Şekil 6. Sürekli θ, tohum 0. Üst satır: tasarım. Alt satır: S = 1/R alanı (SF uygulanmamış). Renk çubuğundaki yeşil çizgi izin verilen S = 1/SF = 0.67; daire, kısıt bölgesindeki kritik eleman.*
 
-| malzeme | mod | kısıt | c [N·mm] | M/M* | SF·S_max | iç köşe S | kritik nokta | sağlandı mı (h = 1 mm) |
-|---|---|---|---|---|---|---|---|---|
-| CFRP | sürekli | yok | 61.09 | ≈ 1 | 1.57 | 0.94 | (48.5, 10.5) | hayır |
-| CFRP | sürekli | **Tsai-Wu** | 73.70 | 0.994 | **0.986** | 0.65 | (68.5, 12.5) | **evet** |
-| GFRP | sürekli | yok | 280.5 | ≈ 1 | 3.91 | 2.60 | (39.5, 39.5) | hayır |
-| GFRP | sürekli | Tsai-Wu | 572.5 | 0.998 | 2.76 | 1.84 | (39.5, 39.5) | **hayır** |
+Tüm S değerleri keskin tasarımın h = 1 mm'de, 2×2 Gauss noktalarının en büyüğüdür (`gauss_yeniden_analiz.py`).
+"Kısıt merkezde" satırları Gün 6 koşularıdır: optimizasyon kısıtı eleman merkezinde okudu. "Kısıt Gauss'ta" satırları
+kısıtın da Gauss noktalarında okunduğu yeniden koşulardır (`run_tsaiwu_gauss.py`, `results/tsaiwu_gauss/`). Parantez
+içi: eski merkez okuması.
+
+| malzeme | kısıt | c [N·mm] | M/M* | SF·S_max | iç köşe S | kritik nokta | sağlandı mı (h = 1 mm) |
+|---|---|---|---|---|---|---|---|
+| CFRP | yok | 61.09 | ≈ 1 | 1.81 (1.57) | 1.16 | (66.5, 11.5) | hayır |
+| CFRP | Tsai-Wu, kısıt merkezde | 73.70 | 0.994 | 1.46 (0.986) | 0.97 | (40.5, 39.5) | **hayır** (ilk sürümde "evet") |
+| CFRP | **Tsai-Wu, kısıt Gauss'ta** | 102.92 | 0.993 | **0.951** | 0.63 | (39.5, 40.5) | **evet** |
+| GFRP | yok | 280.5 | ≈ 1 | 4.89 (3.91) | 3.26 | (39.5, 39.5) | hayır |
+| GFRP | Tsai-Wu, kısıt merkezde | 572.5 | 0.998 | 4.67 (2.76) | 3.11 | (39.5, 40.5) | hayır |
+| GFRP | Tsai-Wu, kısıt Gauss'ta | 2773 | 0.999 | 20.3 | 10.8 | (53.5, 8.5) | hayır (koşu çöktü) |
 
 **CFRP.**
-- Kısıt h = 1 mm'de sağlandı; compliance bedeli %21.
-- Compliance-only tasarımda kritik nokta yatay kolun alt dış lifindeydi (48.5, 10.5). Kısıtlı tasarımda gerilme orada düştü; iç köşe S'si 0.94'ten 0.65'e indi.
-- SPEC köşenin geometrik olarak yuvarlanmasını bekliyordu. Optimizör bunun yerine köşe çevresinde ve alt kolda **laminatı yerel olarak kalınlaştırmayı** da kullanıyor (Şekil 6, 2. katman adaları). Değişken kalınlıklı laminatta bu, gerilme azaltmanın geometriden daha ucuz bir yolu.
-- Yük giriş bölgesinde (kısıttan hariç tutulan elemanlarda) S = 1.94. Bu tekil bir değerdir; gerçek bir parçada yük giriş detayı ayrıca tasarlanmalıdır.
-- Kısıtlı tasarımda kopuk 6 küçük malzeme adacığı var (dolu alanın %0.17'si). Bunlar yük taşımaz; NN'nin ürettiği gri alandaki eşikleme artığıdır.
+- Merkez okumalı kısıt, gerçek (Gauss) gerilmeyi 1.81'den 1.46'ya indirdi ama sağlamadı. Merkez okuması kısıtın sağlandığını sanıyordu, çünkü iç köşedeki ince elemanlarda eğilme gerilmesini görmüyordu.
+- Kısıt Gauss noktalarında okununca kısıt sağlandı (SF·S = 0.951). **Bedeli büyük:** c, kısıtsız tasarıma göre %68 arttı (merkez okumalı koşuda %21'di). Kritik nokta iç köşe.
+- Optimizör gerilmeyi düşürmek için köşe çevresinde ve alt kolda **laminatı yerel olarak kalınlaştırıyor** (Şekil 6, 2. katman adaları). Değişken kalınlıklı laminatta bu, gerilme azaltmanın geometriden daha ucuz bir yolu.
+- Yük giriş bölgesinde (kısıttan hariç tutulan elemanlarda) S = 2.88 (Gauss kısıtlı tasarım). Bu tekil bir değerdir; gerçek bir parçada yük giriş detayı ayrıca tasarlanmalıdır.
+- Şekil 6 hâlâ merkez okumalı Gün 6 tasarımını gösterir (S alanı Gauss ile yeniden çizildi); Gauss kısıtlı tasarım `results/tsaiwu_gauss/cfrp_continuous_tsaiwu_gauss.png`.
 
-**GFRP.** Kısıt sağlanmadı, ama kısıt S_max'ı 2.60'tan 1.84'e indirdi (−%29). Bedeli büyük: c iki katına çıktı ve topoloji dağıldı (13 kopuk parça, dolu alanın %3'ü). GFRP'nin enine çekme mukavemeti (Yt = 31 MPa) düşük. Compliance-only tasarımda bile S = 2.6, yani güvenlik katsayısı olmadan bile kırılıyor. Bu kütlede uygun bir tasarımın var olup olmadığını bu çalışma göstermez (§7.2).
+**GFRP.**
+- Merkez okumalı kısıt, Gauss gerilmesini yalnızca %4 azalttı (S 3.26 → 3.11); ilk sürümdeki "%29 azalma" merkez okumasından geliyordu. Bedeli büyük: c iki katına çıktı ve topoloji dağıldı (13 kopuk parça, dolu alanın %3'ü).
+- Gauss kısıtlı koşu ~365. iterasyona kadar benzer bir yol izledi (c ≈ 450, normalize kısıt ölçüsü ≈ 2.3), sonra ~370. iterasyonda ani bir sıçramayla çöktü (ölçü ~1000'e, c ~4000'e çıktı) ve toparlanmadı (`results/tsaiwu_gauss/gfrp_continuous_tsaiwu_gauss_gecmis.png`). Bu yöntemin kararsızlığıdır, GFRP'nin fiziksel bir sonucu değildir.
+- GFRP'nin enine çekme mukavemeti (Yt = 31 MPa) düşük. Compliance-only tasarımda bile S = 3.3, yani güvenlik katsayısı olmadan bile kırılıyor. Bu kütlede uygun bir tasarımın var olup olmadığını bu çalışma göstermez (§7.2).
 
 ### 5.5 Ayrık açılar + Tsai-Wu
 
-Tek aşamalı yöntem iki malzemede de başarısız: CFRP SF·S = 13.5, GFRP 56.1. Gün 7'de bu başarısızlığın nedenleri tek değişkenli denemelerle incelendi ([SONUCLAR.md](SONUCLAR.md) §5, 10 koşu):
+Tek aşamalı yöntem iki malzemede de başarısız: CFRP SF·S = 16.8, GFRP 77.8 (Gauss okuması; merkezde 13.5 ve 56.1). Aşağıdaki maddelerdeki SF·S değerleri, koşu sırasındaki karar mantığını anlatmak için **koşuların merkez okumalı değerleridir**; Gauss değerleri SONUCLAR.md §5'te (hepsi daha yüksek, hiçbiri sağlanmıyor). Gün 7'de bu başarısızlığın nedenleri tek değişkenli denemelerle incelendi ([SONUCLAR.md](SONUCLAR.md) §5, 10 koşu):
 
 1. **Gerilme interpolasyonu iyimser** (§3.5, Jensen). Optimizör kısıtı gri açılarla sağladı, açılar one-hot olunca S sıçradı (keskin SF·S 8.4–8.7). Hasar ölçüsü interpolasyonuna geçildi. **(Hata 1, düzeltildi.)**
 2. **Kısıt açılırken tasarım yıkıldı.** Kısıt açılırken Adam sıfırlanıyor; ilk adımlarda her ağırlık ~lr kadar oynuyor ve ayrık modda logit/T ölçeklemesi bunu 1/T kat büyütüyor. Kısıt sonrası lr × 0.1 (`stress.lr_factor`) ile kararlı hâle geldi.
@@ -265,10 +309,12 @@ Tek aşamalı yöntem iki malzemede de başarısız: CFRP SF·S = 13.5, GFRP 56.
 
 | malzeme | aşama | iterasyon | c [N·mm] | SF·S_max | sağlandı mı |
 |---|---|---|---|---|---|
-| CFRP | 1 | 500 | 79.2 | 1.148 | hayır |
-| CFRP | 2 | 400 (üst sınır) | 84.6 | **1.039** | hayır (%4 aşım) |
-| GFRP | 1 | 500 | 339.6 | 2.566 | hayır |
-| GFRP | 2 | 400 (üst sınır) | 390.5 | 2.416 | hayır |
+| CFRP | 1 | 500 | 79.2 | 1.50 (1.148) | hayır |
+| CFRP | 2 | 400 (üst sınır) | 84.6 | **1.35** (1.039) | hayır (%35 aşım; merkezde %4) |
+| GFRP | 1 | 500 | 339.6 | 3.31 (2.566) | hayır |
+| GFRP | 2 | 400 (üst sınır) | 390.5 | 3.06 (2.416) | hayır |
+
+*SF·S: Gauss okuması; parantez içi eski merkez okuması.*
 
 Açıları dondurmak SF·S'yi düşürdü ama iki malzemede de kısıtı sağlamadı. İkinci aşama 400 iterasyonda G'yi yavaşça azaltmaya devam ediyordu (Şekil B), yani daha uzun koşu yardımcı olabilir. Açılar sabit olduğu için yöntemin ulaşabileceği alt sınır aşama 1'in açı seçimine bağlıdır.
 
@@ -319,6 +365,8 @@ Bunların yerine, bir yeniden parametrizasyondan beklenen dört özellik ölçü
 | sürekli θ + TW, SF·S | 0.980 | 0.986 | +0.6% |
 | ayrık + TW, 500 it, SF·S | 1.43 | 1.15 | −20% |
 | ayrık + TW, 1000 it, SF·S | 8.27 | 3.95 | −52% |
+
+  *Bu tablodaki SF·S değerleri koşu anındaki merkez okumasıdır; burada yalnızca aynı ölçünün iki koşu arasındaki kararlılığı karşılaştırılıyor.*
 
   Yani optimizasyon **kaotiktir**: 10⁻¹⁶'lık bozulma 400 iterasyonda büyür. Compliance-only ve sürekli Tsai-Wu sonuçları bu bozulmaya karşı %2 içinde kararlı. Ayrık Tsai-Wu sonuçları ise tamamen kararsız; tek bir koşunun SF·S değeri anlamlı bir ölçü değildir. Tüm sayılar 1590 kg/m³ ile yeniden üretildi (§7.4).
 
@@ -425,13 +473,16 @@ Not: bu bir gereklilik koşuludur (durağanlık); global optimallik kanıtı de�
 
 | tasarım | h [mm] | c [N·mm] | max S (kısıt bölgesi) | iç köşe S (r < 10 mm) | köşe ve yük bölgesi dışı max S |
 |---|---|---|---|---|---|
-| CFRP sürekli, compliance-only | 1 / 0.5 / 0.25 | 61.09 / 61.98 / 62.41 | 1.05 / 1.35 / 1.69 | 0.94 / 1.15 / 1.56 | 1.05 / 1.35 / 1.69 |
-| CFRP sürekli + Tsai-Wu | 1 / 0.5 / 0.25 | 73.70 / 74.69 / 75.16 | 0.66 / 0.95 / 1.31 | 0.65 / 0.95 / 1.31 | 0.66 / 0.83 / 1.03 |
+| CFRP sürekli, compliance-only | 1 / 0.5 / 0.25 | 61.09 / 61.98 / 62.41 | 1.20 / 1.57 / 2.00 | 1.16 / 1.43 / 2.00 | 1.20 / 1.57 / 1.99 |
+| CFRP sürekli + Tsai-Wu (kısıt merkezde) | 1 / 0.5 / 0.25 | 73.70 / 74.69 / 75.16 | 0.97 / 1.39 / 2.00 | 0.97 / 1.39 / 2.00 | 0.82 / 1.04 / 1.28 |
+| CFRP sürekli + Tsai-Wu (kısıt Gauss'ta) | 1 / 0.5 / 0.25 | 102.92 / 105.70 / 107.06 | 0.63 / 1.02 / 1.71 | 0.63 / 1.02 / 1.71 | 0.59 / 0.89 / 1.40 |
+
+*S: 2×2 Gauss noktalarının en büyüğü, SF'siz. Kısıt sınırı S = 1/SF = 0.67.*
 
 - **Compliance yakınsıyor.** Ardışık farklar 0.89 → 0.43 (oran ≈ 2), yani O(h) yakınsama; Richardson tahmini c(h → 0) ≈ 62.8 (CFRP compliance-only). Tekillik içeren problemde enerji normunun yakınsama hızı düşer; O(h) bununla tutarlıdır.
-- **S yakınsamıyor.** İç köşede S her yarılamada 1.38–1.45 kat artıyor. Lineer elastisitede 270°'lik iç köşede gerilme r^(λ−1) ile tekildir. İzotropik malzeme için λ ≈ 0.545 (Williams, 1952); bu, her yarılamada 2^0.455 ≈ 1.37 kat artış öngörür. Ortotropik üs farklıdır ama gözlenen artış aynı mertebededir.
-- **Köşe dışında da büyüyor** (0.66 → 0.83 → 1.03). Voksel mesh'te sınırlar 1 mm'lik basamaklardır ve her basamak küçük bir iç köşedir; ince mesh'e taşınınca basamaklar korunur, tekillikler çözünür.
-- **Sonuç:** Tsai-Wu kısıtının "sağlandı" ifadesi yalnızca h = 1 mm'lik değerlendirme ölçeği için geçerlidir. Eleman merkezi gerilmesi, ~0.5 mm'lik bir mesafede ortalanmış gerilmeye karşılık gelir; bu, Kritik Mesafe Teorisi'ndeki (Taylor, 2007) nokta yöntemine benzer bir düzenlileştirmedir. Ancak bu uzunluk malzemeden değil mesh'ten gelir. Mühendislik açısından doğru yol:
+- **S yakınsamıyor.** İç köşede S her yarılamada 1.2–1.7 kat artıyor. Lineer elastisitede 270°'lik iç köşede gerilme r^(λ−1) ile tekildir. İzotropik malzeme için λ ≈ 0.545 (Williams, 1952); bu, her yarılamada 2^0.455 ≈ 1.37 kat artış öngörür. Ortotropik üs farklıdır ama gözlenen artış aynı mertebededir.
+- **Köşe dışında da büyüyor** (Gauss kısıtlı tasarım: 0.59 → 0.89 → 1.40). Voksel mesh'te sınırlar 1 mm'lik basamaklardır ve her basamak küçük bir iç köşedir; ince mesh'e taşınınca basamaklar korunur, tekillikler çözünür.
+- **Sonuç:** Gauss kısıtlı CFRP tasarımı için bile "sağlandı" ifadesi yalnızca h = 1 mm'lik değerlendirme ölçeği için geçerlidir (h = 0.5 mm'de S = 1.02 > 0.67). Sonlu bir mesh'te okunan gerilme, eleman boyutu mertebesinde bir mesafede ortalanmış gerilmeye karşılık gelir; bu, Kritik Mesafe Teorisi'ndeki (Taylor, 2007) nokta yöntemine benzer bir düzenlileştirmedir. Ancak bu uzunluk malzemeden değil mesh'ten gelir. Mühendislik açısından doğru yol:
   1. iç köşeyi geometrik olarak yuvarlamak (pasif bölgeye yarıçap),
   2. gerilmeyi malzemeye bağlı bir kritik mesafede değerlendirmek,
   3. sınırı düzgünleştiren bir son işlem (ör. seviye kümesi) ile final tasarımı yeniden analiz etmek.
@@ -440,9 +491,9 @@ Not: bu bir gereklilik koşuludur (durağanlık); global optimallik kanıtı de�
 
 ### 7.2 Tsai-Wu: başarısız durumlar
 
-- **GFRP (iki mod).** Compliance-only tasarımda bile S = 2.6 > 1 (SF'siz kırılıyor). Kısıt S'yi %29 azalttı ama sağlayamadı; topoloji dağıldı.
+- **GFRP (iki mod).** Compliance-only tasarımda bile S = 3.3 > 1 (SF'siz kırılıyor; Gauss okuması). Merkez okumalı kısıt gerçek S'yi yalnızca %4 azalttı; topoloji dağıldı. Gauss okumalı kısıtla yeniden koşu ~370. iterasyonda kararsızlaşıp çöktü (§5.4).
   - **Bu, "GFRP bu kütlede yetersiz" sonucuna kanıt değildir.** Yalnızca yöntemin, başlangıcı uygunsuz bölgede olan bu problemde uygun noktaya ulaşamadığını gösterir.
-  - Muhtemel nedenler: (1) kısıt it 150'de açıldığında topoloji büyük ölçüde oturmuş oluyor; (2) GFRP'nin enine çekme mukavemeti düşük ve açı değişimleri S'yi hızlı değiştiriyor; (3) §7.1'deki tekillik, kısıtı kritik noktada her tasarım için zorlaştırıyor.
+  - Muhtemel nedenler: (1) kısıt it 150'de açıldığında topoloji büyük ölçüde oturmuş oluyor; (2) GFRP'nin enine çekme mukavemeti düşük ve açı değişimleri S'yi hızlı değiştiriyor; (3) §7.1'deki tekillik, kısıtı kritik noktada her tasarım için zorlaştırıyor; (4) kısıt çok ihlal edilmişken AL çarpanı büyüyor ve tek bir adım tasarımı çökertebiliyor (Gauss kısıtlı GFRP koşusu).
   - Denenmesi gerekenler: önce bir uygunluk (feasibility) aşaması, daha yüksek M* ile başlangıç, köşe yuvarlatma.
 - **Ayrık mod.** Ayrıntılar §5.5'te. Kök neden düşük T'deki süreksizlik; iki aşamalı yöntem yaklaştırdı ama sağlamadı ve sonuçlar 10⁻¹⁶ bozulmalarına karşı kararsız (§6.4).
 
@@ -474,7 +525,7 @@ Bu bölüm, çalışmanın matematiksel olarak kanıtlamadığı ya da yalnızca
 Gerekenler: `requirements.txt` (Python 3.14, torch 2.15 CPU, numpy, scipy, matplotlib, pytest). Koşu süreleri tek CPU'da koşu başına yaklaşık 2–9 dakikadır.
 
 ```
-.venv\Scripts\python -m pytest                              # 118 test
+.venv\Scripts\python -m pytest                              # 141 test
 .venv\Scripts\python experiments\day1_verification.py        # konsol kiriş yakınsaması
 .venv\Scripts\python experiments\day2_adjoint_check.py       # Taylor testi
 .venv\Scripts\python experiments\day3_benchmarks.py          # konsol/MBB
@@ -487,6 +538,8 @@ Gerekenler: `requirements.txt` (Python 3.14, torch 2.15 CPU, numpy, scipy, matpl
 .venv\Scripts\python experiments\day7_figures.py             # Şekil 1, 4, 6
 .venv\Scripts\python experiments\analiz.py                   # Şekil A–I, analiz.json
 .venv\Scripts\python experiments\export_csv.py               # tüm çıktılar CSV
+.venv\Scripts\python experiments\gauss_yeniden_analiz.py     # kayıtlı tasarımların Tsai-Wu'su Gauss noktalarında
+.venv\Scripts\python experiments\run_tsaiwu_gauss.py cfrp    # kısıt Gauss'ta okunarak yeniden koşu (gfrp de)
 .venv\Scripts\python experiments\run_karsilastirma.py dogrudan cfrp 0      # NN'siz referans (malzeme, tohum)
 .venv\Scripts\python experiments\run_karsilastirma.py bireysel 30          # tek açı için ayrı NN koşusu
 .venv\Scripts\python experiments\run_karsilastirma.py kosullu 0.25         # koşullu ağ (σ_φ; boş = v1)

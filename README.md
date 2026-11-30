@@ -112,7 +112,7 @@ Ayrıntılar ve sınırlamalar RAPOR'dadır; başarısız durumlar da raporlanm�
   - Hipotez yalnızca sabit 0° referansıyla doğrulanıyor (RAPOR §5.3).
 - **Fiziksel geçerlilik:** sinir ağının öğrendiği fiber alanı, asal gerilme yönüne ortalama
   0.5–0.6° içinde hizalı. Ağa bu bilgi verilmedi; compliance optimalite koşulu kendiliğinden ortaya çıktı.
-- **Tsai-Wu kısıtı (SF = 1.5):** yalnızca CFRP + sürekli açıda, h = 1 mm mesh'te sağlandı (bedel %21).
+- **Tsai-Wu kısıtı (SF = 1.5):** gerilme 2×2 Gauss noktalarında okunduğunda yalnızca CFRP + sürekli açıda, kısıt da Gauss'ta okunarak, h = 1 mm mesh'te sağlandı (bedel %68). İlk sürümdeki merkez okumalı "sağlandı (bedel %21)" sonucu geçersiz (RAPOR §3.5, §5.4).
   İç köşe tekilliği nedeniyle bu sonuç mesh'ten bağımsız değildir (RAPOR §7.1). GFRP ve ayrık modda sağlanamadı.
 - **ML ablasyonu:** Fourier ölçeği σ filtre yarıçapı gibi davranıyor; varsayılan σ = 4 yerine
   σ = 1–2 ile c medyanı %18–20 daha düşük (RAPOR §6.6).
@@ -120,7 +120,7 @@ Ayrıntılar ve sınırlamalar RAPOR'dadır; başarısız durumlar da raporlanm�
   GFRP'de %10 düşük) ve tohuma çok daha az duyarlı; NN'nin fiber alanı ~%40 daha düzgün (RAPOR §6.7).
 - **Genelleme:** yük açısına koşullu tek ağ, eğitimde görmediği açılarda ayrı optimizasyondan %0–18
   geride tasarım üretiyor (< 1 s); basit sürüm eksik öğrendi, yüksek frekanslı sürüm ezberledi (RAPOR §6.8).
-- **Veri güdümlü model (ML_RAPOR):** MSE ile eğitilen ağ compliance'ı R² = 0.999 ile tahmin ediyor, ama
+- **Veri güdümlü model (ML_RAPOR):** MSE ile eğitilen ağ compliance'ı malzeme başına R² = 0.99+ ile tahmin ediyor, ama
   tasarımları en yakın komşudan kötü (veride çok-modlu optimumlar). Diferansiyellenebilir FEA ile fizik
   kayıplı ince ayardan sonra görülmemiş 100 test probleminde medyan c / c_optimum = 0.976; sonuç
   200×200 mesh'te de korunuyor.

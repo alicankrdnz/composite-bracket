@@ -34,22 +34,29 @@ def strain_to_material(eps: torch.Tensor, c: torch.Tensor, s: torch.Tensor) -> t
     return torch.stack(torch.broadcast_tensors(e1, e2, g12), dim=-1)
 
 
-def element_strain(ev, u: torch.Tensor) -> torch.Tensor:
-    """ε = B0 u_e, (ne, 3). u autograd grafiğinde ise gradyan akar."""
+# Gerilmenin okunduğu nokta kümeleri: None = eleman merkezi, 0..3 = 2×2 Gauss noktaları (element.GAUSS_POINTS).
+POINTS = {"center": (None,), "gauss": (0, 1, 2, 3)}
+
+
+def element_strain(ev, u: torch.Tensor, point: int | None = None) -> torch.Tensor:
+    """ε = B u_e, (ne, 3). point None: merkez (ξ = η = 0); 0..3: Gauss noktası. u grafikteyse gradyan akar."""
     ue = u[torch.as_tensor(ev.problem.mesh.edof)]
-    return ue @ ev.basis.B_center.T
+    B = ev.basis.B_center if point is None else ev.basis.B_gauss[point]
+    return ue @ B.T
 
 
-def layer_stress(ev, u: torch.Tensor, rho: torch.Tensor, ang: dict, q: float) -> torch.Tensor:
-    """qp-gevşetilmiş katman gerilmeleri σ̃ (ne, K, 3), malzeme eksenlerinde [σ1, σ2, τ12]."""
+def layer_stress(ev, u: torch.Tensor, rho: torch.Tensor, ang: dict, q: float, point: int | None = None,
+                 p_w: float = 1.0) -> torch.Tensor:
+    """qp-gevşetilmiş katman gerilmeleri σ̃ (ne, K, 3), malzeme eksenlerinde [σ1, σ2, τ12], verilen noktada.
+    Ayrık modda aday açı gerilmeleri rijitlikle aynı ağırlıkla (w^p_w) karıştırılır."""
     Q = reduced_stiffness(ev.material)
-    eps = element_strain(ev, u)
+    eps = element_strain(ev, u, point)
     if ev.mode == "continuous":
         sig = strain_to_material(eps, ang["c"], ang["s"]) @ Q.T
     elif ev.mode == "discrete":
         th = ev.cand_rad
         sig_i = strain_to_material(eps, torch.cos(2 * th)[None], torch.sin(2 * th)[None]) @ Q.T
-        sig = torch.einsum("eki,eia->eka", ang["w"], sig_i)
+        sig = torch.einsum("eki,eia->eka", ang["w"] ** p_w, sig_i)
     elif ev.mode == "fixed0":
         sig = (strain_to_material(eps, torch.ones(1, dtype=eps.dtype), torch.zeros(1, dtype=eps.dtype)) @ Q.T
                ).expand(rho.shape[0], rho.shape[1], 3)
@@ -59,17 +66,24 @@ def layer_stress(ev, u: torch.Tensor, rho: torch.Tensor, ang: dict, q: float) ->
 
 
 def layer_strength_ratio(ev, u: torch.Tensor, rho: torch.Tensor, ang: dict, q: float, F: dict,
-                         dmo_interp: str = "index") -> torch.Tensor:
-    """qp-gevşetilmiş güç oranı S̃ (ne, K)."""
+                         dmo_interp: str = "index", point: int | None = None, p_w: float = 1.0) -> torch.Tensor:
+    """qp-gevşetilmiş güç oranı S̃ (ne, K), verilen noktada (None = merkez)."""
     if ev.mode == "discrete" and dmo_interp == "index":
-        eps = element_strain(ev, u)
+        eps = element_strain(ev, u, point)
         th = ev.cand_rad
         sig_i = strain_to_material(eps, torch.cos(2 * th)[None], torch.sin(2 * th)[None]) @ reduced_stiffness(ev.material).T
         S_i = strength_ratio_index(sig_i, F)
-        return rho.clamp_min(0.0) ** q * torch.einsum("eki,ei->ek", ang["w"], S_i)
+        return rho.clamp_min(0.0) ** q * torch.einsum("eki,ei->ek", ang["w"] ** p_w, S_i)
     if ev.mode == "discrete" and dmo_interp != "stress":
         raise ValueError(dmo_interp)
-    return strength_ratio_index(layer_stress(ev, u, rho, ang, q), F)
+    return strength_ratio_index(layer_stress(ev, u, rho, ang, q, point, p_w), F)
+
+
+def strength_ratio_points(ev, u: torch.Tensor, rho: torch.Tensor, ang: dict, q: float, F: dict,
+                          dmo_interp: str = "index", points: str = "gauss", p_w: float = 1.0) -> torch.Tensor:
+    """S̃ (ne, K, G): POINTS[points] kümesindeki her noktada güç oranı (G = 1 merkez, 4 Gauss)."""
+    return torch.stack([layer_strength_ratio(ev, u, rho, ang, q, F, dmo_interp, g, p_w) for g in POINTS[points]],
+                       dim=-1)
 
 
 def tsai_wu_index(sig: torch.Tensor, F: dict) -> torch.Tensor:
@@ -98,24 +112,25 @@ class TsaiWuConstraint:
     def __init__(self, material: LaminaMaterial, q: float, P: float, al_mu: float,
                  al_every: int, alpha_damping: float = 0.5, safety_factor: float = 1.0,
                  exclude_load_radius: float = 0.0, start_iter: int = 0, ramp_iters: int = 0,
-                 dmo_interp: str = "index", lr_factor: float = 1.0):
+                 dmo_interp: str = "index", lr_factor: float = 1.0, points: str = "center"):
         self.F = tsai_wu_coefficients(material)
         self.q, self.P, self.mu, self.every, self.damp = q, P, al_mu, al_every, alpha_damping
         self.sf, self.r_ex = safety_factor, exclude_load_radius
         self.start, self.ramp = start_iter, ramp_iters
         self.lam, self.alpha, self.mask, self.last_Gn = 0.0, None, None, math.inf
-        self.dmo_interp, self.lr_factor = dmo_interp, lr_factor
+        self.dmo_interp, self.lr_factor, self.points = dmo_interp, lr_factor, points
 
     @classmethod
     def from_config(cls, material, stress_cfg, al_every):
         sc = stress_cfg
         return cls(material, sc.q, sc.P, sc.al_mu, al_every, sc.alpha_damping, sc.safety_factor,
-                   sc.exclude_load_radius, sc.start_iter, sc.ramp_iters, sc.dmo_interp, sc.lr_factor)
+                   sc.exclude_load_radius, sc.start_iter, sc.ramp_iters, sc.dmo_interp, sc.lr_factor, sc.points)
 
     def __call__(self, ev, rho, ang, u, p, p_w, it, hist):
         if self.mask is None:
             self.mask = torch.as_tensor(constraint_mask(ev.problem, self.r_ex))
-        S = self.sf * layer_strength_ratio(ev, u, rho, ang, self.q, self.F, self.dmo_interp)[self.mask]
+        S = self.sf * strength_ratio_points(ev, u, rho, ang, self.q, self.F, self.dmo_interp, self.points,
+                                            p_w)[self.mask]
         G = p_norm(S, self.P)
         s_max, g_val = S.max().item(), G.item()
         if self.alpha is None:
@@ -157,20 +172,24 @@ def constraint_mask(problem, radius: float) -> np.ndarray:
 
 
 def failure_report(ev, rho_b: torch.Tensor, ang_b: dict, u, corner_xy=None, corner_radius=10.0,
-                   exclude_load_radius: float = 0.0) -> tuple[dict, np.ndarray]:
+                   exclude_load_radius: float = 0.0, points: str = "gauss") -> tuple[dict, np.ndarray]:
     """Keskin tasarım için (SF'siz, gerçek yükte): max S, max FI (klasik Tsai-Wu), yük bölgesi
-    hariç max S, iç köşe max S ve eleman başına max_k S alanı.
+    hariç max S, iç köşe max S ve eleman başına max_k S alanı. Varsayılan: 2×2 Gauss noktalarının en büyüğü
+    (merkez nokta ince çubuklarda eğilme gerilmesini görmez). "S_max_merkez": karşılaştırma için merkez değeri.
     """
     with torch.no_grad():
         u = torch.as_tensor(u)
         F = tsai_wu_coefficients(ev.material)
-        sig = layer_stress(ev, u, rho_b, ang_b, q=1.0)
         solid = rho_b > 0.5
-        S = layer_strength_ratio(ev, u, rho_b, ang_b, 1.0, F) * solid
-        FI = torch.where(solid, tsai_wu_index(sig, F), torch.full_like(S, -np.inf))
+        S = (strength_ratio_points(ev, u, rho_b, ang_b, 1.0, F, points=points).max(-1).values) * solid
+        FI_g = torch.stack([tsai_wu_index(layer_stress(ev, u, rho_b, ang_b, 1.0, g), F) for g in POINTS[points]],
+                           -1).max(-1).values
+        FI = torch.where(solid, FI_g, torch.full_like(S, -np.inf))
         S_el = S.max(1).values.numpy()
+        S_center = (layer_strength_ratio(ev, u, rho_b, ang_b, 1.0, F) * solid).max(1).values.numpy()
         mask = constraint_mask(ev.problem, exclude_load_radius)
-        out = {"S_max_tum": float(S_el.max()), "S_max": float(S_el[mask].max()),
+        out = {"S_max_tum": float(S_el.max()), "S_max": float(S_el[mask].max()), "nokta": points,
+               "S_max_merkez": float(S_center[mask].max()),
                "FI_max": float(FI.max(1).values.numpy()[mask].max()),
                "kritik_xy": ev.problem.mesh.elem_centers[np.argmax(np.where(mask, S_el, -1))].tolist()}
         if corner_xy is not None:

@@ -10,7 +10,7 @@ Tablolardaki tüm compliance (c) değerleri, ağın ürettiği tasarımın **iki
 
 - **Veri.** Kendi FEA çözücümüzle (ana çalışmadaki Q4 ortotropik membran + adjoint) 1000 optimum L-braket tasarımı üretildi: rastgele yük açısı, kütle oranı ve malzeme (CFRP/GFRP); ≈ 15.7 CPU-saat.
 - **Görev.** (φ, m, malzeme) → optimum katman ve fiber açısı alanları + compliance. Test: 100 görülmemiş örnek, her tahmin ikilenip **saf FEA** ile analiz edildi.
-- **Compliance tahmini başarılı.** Ağın log c başlığı test kümesinde R² = 0.999, medyan hata %1.4–1.7. Tahmin 5 ms, bir optimizasyon 56 s.
+- **Compliance tahmini başarılı.** Ağın log c başlığı test kümesinde malzeme başına R² = 0.989–0.998, medyan hata %1.1–2.0. (İki malzeme birleştirilince R² = 0.999 çıkar; bu değer malzemeler arası ~5 katlık farktan şişer ve kullanılmamalıdır.) Tahmin 5 ms, bir optimizasyon 56 s.
 - **Düz MSE ile tasarım tahmini başarısız.** MLP ve CNN'in tasarımları optimumdan medyan %14 daha esnek, en kötü durumda 4.5 kat. Öğrenmesiz "en yakın komşu" taban çizgisi (medyan 1.010) ikisinden de iyi. Sebep ölçüldü: veride neredeyse aynı girdiler farklı yerel optimumlara gidiyor (açı farkı 12–15°, IoU 0.73–0.83). MSE ise bu optimumların ortalamasını öğreniyor.
 - **Fizik kayıplı ince ayar sorunu çözdü.** Diferansiyellenebilir FEA kaybın içine konarak CNN, verideki tasarımları kopyalamak yerine doğrudan rijitlik için eğitildi. Test kümesinde medyan c / c_opt = **0.976** (CFRP 0.988, GFRP 0.961), en kötü 1.061. Ağ, örneklerin %79'unda veri setini üreten optimizer'dan, %86'sında en yakın komşudan **daha rijit** tasarım üretti (Wilcoxon p ≈ 10⁻¹⁵, medyan için %95 bootstrap aralığı [0.966, 0.984]).
 - **Artefakt değil.** Tasarımlar 100×100 ve 200×200 mesh'e inceltilip yeniden analiz edildi. Medyan oran 0.976 → 0.975 → 0.975, değişmedi (§7.3).
@@ -105,13 +105,15 @@ Test kümesi, 100 görülmemiş örnek, saf FEA. Oran c / c_opt, medyan [en köt
 
 | Ölçüt (test) | MLP | CNN |
 |---|---|---|
-| log c başlığı R² | 0.9991 | 0.9992 |
-| Medyan \|c_tahmin / c_opt − 1\| | %1.5 | %1.7 |
+| log c başlığı R², CFRP / GFRP | 0.989 / 0.997 | 0.994 / 0.995 |
+| Medyan \|c_tahmin / c_opt − 1\|, CFRP / GFRP | %2.0 / %1.2 | %1.6 / %1.9 |
 | Topoloji IoU (medyan) | 0.84 | 0.85 |
 | Ortak dolu bölgede açı hatası (medyan) | 10.6° | 10.3° |
 | Parametre / en iyi epoch / süre | 7.8 M / 227 / 23 dk | 1.0 M / 257 / 145 dk* |
 
 \* CNN eğitimi MLP ve testlerle aynı anda koştu; süre bu yüzden şişkin.
+
+R² malzeme başına verilir. İki malzeme tek havuzda birleştirilince (MLP 0.9991, CNN 0.9992) R² şişer: GFRP'nin esnekliği CFRP'nin ~5 katı olduğundan, yalnız malzemeyi ayırt etmek bile log c varyansının büyük kısmını açıklar.
 
 **Yorum.**
 1. **Rijitlik (bir skaler) neredeyse kusursuz öğreniliyor.** Farklı yerel optimumların c değerleri birbirine çok yakın olduğundan bu hedef tek değerli ve pürüzsüz.
@@ -157,7 +159,7 @@ L = (1/B) Σ_b c_p(ρ̂_b, θ̂_b) / c_opt,b + 0.1 · L_MSE(ρ, θ) + 0.1 · L_M
 | En kötü örnek | 1.061 | 1.022 | 1.061 |
 | Optimizer'dan daha rijit (c < c_opt) | %66 | %95 | %79 |
 | En yakın komşudan daha rijit | %77 | %98 | %86 |
-| log c başlığı R² / medyan hata | 0.996 / %1.5 | 0.998 / %1.1 | 0.9995 / %1.4 |
+| log c başlığı R² / medyan hata | 0.996 / %1.5 | 0.998 / %1.1 | — / %1.4 |
 
 - Fizik ayarlı model ile en yakın komşu arasındaki fark, eşleştirilmiş Wilcoxon testinde p ≈ 10⁻¹⁵ (n = 100).
 - Fizik ayarlı modelin medyanı için %95 bootstrap aralığı [0.966, 0.984].
@@ -233,7 +235,10 @@ Tablonun her satırı aynı yöne işaret ediyor: **CFRP'yi öğrenmek daha zor.
 
 ## 9. Sınırlar ve dürüst notlar
 
-- **Tek geometri, tek mesh, 2B membran.** Ağ yalnızca bu L-braket ve bu yükleme ailesi için geçerli. Eğilme (B, D matrisleri) ve istifleme sırası yok; ana çalışmadaki notlar aynen geçerli.
+- **Tek geometri, tek mesh, 2B membran.** Ağ yalnızca bu L-braket ve bu yükleme ailesi için geçerli. Eğilme (B, D matrisleri) ve istifleme sırası yok.
+- **B = 0 varsayımı.** Simetrik olmayan farklı açılı katmanlarda uzama–eğilme bağlaşımı düzlem içi rijitliği belirgin düşürür (ör. [0/90] CFRP'de %59.8). Model, her katmanı simetrik bir 2 × 0.0625 mm ince katman çifti olarak yorumlar; bu yorumda A ve kütle koddakiyle birebir aynı, B = 0'dır ve hiçbir sayı değişmez (ayrıntı: [RAPOR.md](RAPOR.md) §3.2). Simetrik olmayan üretimde rijitlik raporlanandan düşük olur.
+- **Veri üretiminde erken durma (düzeltildi).** Veri üretilirken durma koşulu Heaviside β'nın son değerine (16) ulaşmasını beklemiyordu (`continuation_done` ile düzeltildi). 1000 örneğin 999'u β = 16'ya ulaştı; yalnızca #95 (doğrulama kümesinde, test değil) β = 8'de durdu. Test sonuçları bundan etkilenmez.
+- **Eğitim ve test kütle eşlemesi farklı.** İnce ayar ρ'yu logit kaydırmasıyla, test protokolü gri ρ'yu eşikleyerek kütleye eşler. Fizik ayarlı CNN'in 100 test tasarımı iki yolla da ikilendi: aktif bölgede tasarımlar birebir aynı, c / c_opt farkı tüm örneklerde 0 (`ml_kutle_esleme.py`). Sebep: ağın çıktısı neredeyse ikili (incelenen dört örnekte gri eleman oranı %2–3).
 - **Gerilme kısıtı yok.** Veri seti ve fizik kaybı yalnızca compliance içeriyor. Tsai-Wu ana çalışmada ayrıca incelendi; bu ağın tasarımlarının kırılma güvenliği değerlendirilmedi.
 - **Optimizer'ı geçmek, "global optimumu bulmak" demek değil.** c_opt, veri setini üreten 300 iterasyonluk yerel optimizasyonun sonucu. Daha uzun koşturulan ya da farklı başlatılan bir optimizer ağı geçebilir. İddia edilen şu: bu veri setinin optimumlarından daha iyi tasarımlar, 5 ms'de ve görülmemiş problemlerde üretiliyor.
 - **Fizik ince ayarı FEA çağırır.** Eğitim maliyeti: veri 15.7 CPU-saat + MSE eğitimi + 44 dk ince ayar. Ancak eğitimden sonra tahmin FEA'sızdır. Doğrulama için bir FEA çözümü 0.04 s sürer.
@@ -251,6 +256,7 @@ Tablonun her satırı aynı yöne işaret ediyor: **CFRP'yi öğrenmek daha zor.
 .venv\Scripts\python experiments\ml_fizik.py cnn            # fizik kayıplı ince ayar
 .venv\Scripts\python experiments\ml_degerlendir.py          # test kümesi, saf FEA
 .venv\Scripts\python experiments\ml_ince_mesh.py            # mesh bağımsızlık testi
+.venv\Scripts\python experiments\ml_kutle_esleme.py          # eğitim/test kütle eşleme karşılaştırması
 .venv\Scripts\python experiments\ml_grafikler.py
 .venv\Scripts\python -m pytest tests\test_surrogate.py
 ```

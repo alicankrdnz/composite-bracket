@@ -75,6 +75,14 @@ def load_all():
     return out
 
 
+def interface_length(solid, active, dx, dy):
+    """İç katı–boşluk arayüz uzunluğu [mm]: yalnız İKİ komşusu da aktif olan kenarlar sayılır.
+    Pasif kesik bölgeye ya da dış sınıra değen katı kenar arayüz değildir (orası tasarım alanının sınırı)."""
+    h = (solid[:, 1:] != solid[:, :-1]) & active[:, 1:] & active[:, :-1]
+    v = (solid[1:] != solid[:-1]) & active[1:] & active[:-1]
+    return h.sum() * dy + v.sum() * dx
+
+
 def topology_metrics(run):
     mesh, passive = run.ev.problem.mesh, np.asarray(run.ev.problem.passive)
     r = run.rho.numpy()
@@ -86,7 +94,7 @@ def topology_metrics(run):
     sizes = np.bincount(lab.ravel())[1:] if n_solid else np.array([0])
     island = float(1 - sizes.max() / sizes.sum()) if n_solid else 0.0
     _, n_void = ndimage.label(void, four)
-    interface = (solid[:, 1:] != solid[:, :-1]).sum() * mesh.dy + (solid[1:] != solid[:-1]).sum() * mesh.dx
+    interface = interface_length(solid, active, mesh.dx, mesh.dy)
     layers = r.sum(1)[solid.ravel()]
     d = np.linalg.norm(mesh.elem_centers - np.asarray(CORNER), axis=1)
     corner = (d < 10.0) & ~passive
@@ -421,10 +429,14 @@ def refine_run(run, f: int):
 
 def fig_mesh(runs, out):
     cases = [(("co", "cfrp", "continuous", 0), "CFRP sürekli θ (compliance-only)"),
-             (("tw", "cfrp", "continuous", 0), "CFRP sürekli θ + Tsai-Wu")]
+             (("tw", "cfrp", "continuous", 0), "CFRP sürekli θ + Tsai-Wu (kısıt merkezde)")]
+    g_pt = R / "tsaiwu_gauss" / "cfrp_continuous_tsaiwu_gauss.pt"
+    if g_pt.exists():   # kısıtın Gauss noktalarında okunduğu yeniden koşu (run_tsaiwu_gauss.py)
+        runs[("twg", "cfrp", "continuous", 0)] = load_run(g_pt)
+        cases.append((("twg", "cfrp", "continuous", 0), "CFRP sürekli θ + Tsai-Wu (kısıt Gauss'ta)"))
     res = {}
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
-    for (key, lab), ls in zip(cases, ("--", "-")):
+    for (key, lab), ls in zip(cases, ("--", "-", ":")):
         rows = [refine_run(runs[key], f) for f in (1, 2, 4)]
         res[lab] = rows
         h = [r["h_mm"] for r in rows]

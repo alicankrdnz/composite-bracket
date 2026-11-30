@@ -30,22 +30,23 @@ Oran c(referans)/c(sürekli θ), **tüm tohum çiftleri** üzerinden: min – me
 
 Kısıt: SF·S ≤ 1, SF = 1.5, S = 1/R (güç oranı; S ≤ 1 ⇔ FI ≤ 1). Yük düğümlerine 3 mm'den yakın elemanlar hariç (ayrıca raporlanır). İç köşe bölgesi: (40, 40) çevresinde r < 10 mm.
 
-| malzeme | mod | kısıt | c [N·mm] | M/M* | S_max | SF·S_max | FI_max | S iç köşe | kritik (x, y) | S (yük bölgesi dahil) | sağlandı? |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| GFRP | sürekli θ | yok (Gün 4, tohum 0) | 280.5 | ≈1 | 2.605 | 3.907 | 3.697 | 2.605 | (39.5, 39.5) | — | hayır |
-| GFRP | sürekli θ | **Tsai-Wu** | 572.5 | 0.998 | 1.838 | 2.757 | 5.729 | 1.838 | (39.5, 39.5) | 1.957 | **HAYIR** |
-| GFRP | ayrık (DMO) | yok (Gün 4, tohum 0) | 255.2 | ≈1 | 3.350 | 5.025 | 5.436 | 3.350 | (39.5, 39.5) | — | hayır |
-| GFRP | ayrık (DMO) | **Tsai-Wu** | 4121 | 1.000 | 37.426 | 56.139 | 767.162 | 22.056 | (38.5, 56.5) | 37.426 | **HAYIR** |
-| CFRP | sürekli θ | yok (Gün 4, tohum 0) | 61.09 | ≈1 | 1.048 | 1.572 | 1.058 | 0.937 | (48.5, 10.5) | — | hayır |
-| CFRP | sürekli θ | **Tsai-Wu** | 73.7 | 0.994 | 0.658 | 0.986 | 0.611 | 0.654 | (68.5, 12.5) | 1.942 | **evet** |
-| CFRP | ayrık (DMO) | yok (Gün 4, tohum 0) | 59.26 | ≈1 | 1.709 | 2.564 | 1.927 | 0.927 | (8.5, 26.5) | — | hayır |
-| CFRP | ayrık (DMO) | **Tsai-Wu** | 462 | 0.999 | 9.020 | 13.530 | 29.112 | 9.020 | (40.5, 39.5) | 9.020 | **HAYIR** |
+| malzeme | mod | kısıt | c [N·mm] | M/M* | S_max | SF·S_max | SF·S (merkez, eski) | FI_max | S iç köşe | kritik (x, y) | S (yük bölgesi dahil) | sağlandı? |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| GFRP | sürekli θ | yok (Gün 4, tohum 0) | 280.5 | ≈1 | 3.258 | 4.887 | 3.907 | 5.177 | 3.258 | (39.5, 39.5) | — | hayır |
+| GFRP | sürekli θ | **Tsai-Wu** | 572.5 | 0.998 | 3.114 | 4.671 | 2.757 | 8.499 | 3.114 | (39.5, 40.5) | 3.114 | **HAYIR** |
+| GFRP | ayrık (DMO) | yok (Gün 4, tohum 0) | 255.2 | ≈1 | 3.667 | 5.501 | 5.025 | 6.916 | 3.667 | (39.5, 39.5) | — | hayır |
+| GFRP | ayrık (DMO) | **Tsai-Wu** | 4121 | 1.000 | 51.893 | 77.839 | 56.139 | 1576.597 | 28.030 | (38.5, 56.5) | 51.893 | **HAYIR** |
+| CFRP | sürekli θ | yok (Gün 4, tohum 0) | 61.09 | ≈1 | 1.204 | 1.806 | 1.572 | 1.250 | 1.157 | (66.5, 11.5) | — | hayır |
+| CFRP | sürekli θ | **Tsai-Wu** | 73.7 | 0.994 | 0.973 | 1.459 | 0.986 | 0.965 | 0.973 | (40.5, 39.5) | 2.331 | **HAYIR** |
+| CFRP | ayrık (DMO) | yok (Gün 4, tohum 0) | 59.26 | ≈1 | 2.019 | 3.029 | 2.564 | 2.381 | 1.085 | (8.5, 26.5) | — | hayır |
+| CFRP | ayrık (DMO) | **Tsai-Wu** | 462 | 0.999 | 11.176 | 16.764 | 13.530 | 41.191 | 11.176 | (40.5, 39.5) | 11.176 | **HAYIR** |
 
 ## 4. Notlar
 
 - Yorumlar ve sınırlamalar docs/RAPOR.md'dedir; bu dosya yalnızca sayıları listeler.
 - Tsai-Wu kısıtlı koşular tek tohumludur (tohum 0). 'Ayrık + Tsai-Wu' satırı tek aşamalı yöntemdir (hasar ölçüsü interpolasyonu, t_iters 200, lr çarpanı 1); iki aşamalı yöntem §6'da.
-- S değerleri h = 1 mm mesh'te eleman merkezinde hesaplanır. İç köşe ve basamaklı sınırlar nedeniyle mesh inceldikçe büyürler (RAPOR §6, Şekil I); mesh'ten bağımsız değildir.
+- S değerleri h = 1 mm mesh'te, 2×2 Gauss noktalarının en büyüğüdür (gauss_yeniden_analiz.py). Bu bölümdeki koşular optimizasyon sırasında kısıtı eleman merkezinde okudu; merkez, tek eleman inceliğindeki çubuklarda eğilme gerilmesini görmez. Eski merkez değerleri ayrı sütunda. Kısıtın da Gauss noktalarında okunduğu yeniden koşular §7'de.
+- İç köşe ve basamaklı sınırlar nedeniyle S mesh inceldikçe büyür (RAPOR §7.1, Şekil I); mesh'ten bağımsız değildir.
 - Eşikleme (ρ > 0.5) kütleyi en fazla ~%1 değiştiriyor (M/M* sütunu).
 
 ## 5. Ayrık mod + Tsai-Wu denemeleri (Gün 7)
@@ -54,16 +55,16 @@ Her satır tek koşu (CFRP/GFRP, SF = 1.5, kütle projeksiyonu, kısıt it 150'd
 
 | malzeme | interpolasyon | t_iters | T_end | lr çarpanı | iterasyon | c [N·mm] | M/M* | S_max | SF·S_max | açı griliği (son) | sağlandı? |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| CFRP | gerilme | 300 | 0.05 | 1 | 500/500 | 350.9 | 1.000 | 5.795 | 8.692 | 0.0002 | **hayır** |
-| CFRP | gerilme | 450 | 0.05 | 1 | 500/500 | 1.357e+07 | 1.000 | 5.585 | 8.377 | 0.0005 | **hayır** |
-| CFRP | hasar ölçüsü | 200 | 0.05 | 1 | 500/500 | 462 | 0.999 | 9.020 | 13.530 | 0.0004 | **hayır** |
-| CFRP | hasar ölçüsü | 450 | 0.05 | 1 | 500/500 | 223 | 0.998 | 2.178 | 3.267 | 0.0003 | **hayır** |
-| CFRP | hasar ölçüsü | 450 | 0.005 | 0.1 | 500/500 | 79.16 | 1.002 | 0.765 | 1.148 | 0.0024 | **hayır** |
-| CFRP | hasar ölçüsü | 450 | 0.005 | 0.1 | 700/700 | 110.6 | 0.996 | 1.090 | 1.636 | 0.0010 | **hayır** |
-| CFRP | hasar ölçüsü | 450 | 0.005 | 0.1 | 1000/1000 | 142.3 | 0.999 | 2.633 | 3.949 | 0.0016 | **hayır** |
-| CFRP | hasar ölçüsü | 200 | 0.05 | 0.1 | 296/500 | 58.23 | 1.002 | 1.424 | 2.135 | 0.0614 | **hayır** |
-| CFRP | hasar ölçüsü | 450 | 0.05 | 0.1 | 500/500 | 70.61 | 0.998 | 1.212 | 1.818 | 0.0282 | **hayır** |
-| GFRP | hasar ölçüsü | 450 | 0.005 | 0.1 | 1000/1000 | 432.8 | 0.998 | 1.792 | 2.689 | 0.0001 | **hayır** |
+| CFRP | gerilme | 300 | 0.05 | 1 | 500/500 | 350.9 | 1.000 | 6.635 | 9.953 | 0.0002 | **hayır** |
+| CFRP | gerilme | 450 | 0.05 | 1 | 500/500 | 1.357e+07 | 1.000 | 6.588 | 9.882 | 0.0005 | **hayır** |
+| CFRP | hasar ölçüsü | 200 | 0.05 | 1 | 500/500 | 462 | 0.999 | 11.176 | 16.764 | 0.0004 | **hayır** |
+| CFRP | hasar ölçüsü | 450 | 0.05 | 1 | 500/500 | 223 | 0.998 | 2.699 | 4.049 | 0.0003 | **hayır** |
+| CFRP | hasar ölçüsü | 450 | 0.005 | 0.1 | 500/500 | 79.16 | 1.002 | 1.000 | 1.501 | 0.0024 | **hayır** |
+| CFRP | hasar ölçüsü | 450 | 0.005 | 0.1 | 700/700 | 110.6 | 0.996 | 1.337 | 2.006 | 0.0010 | **hayır** |
+| CFRP | hasar ölçüsü | 450 | 0.005 | 0.1 | 1000/1000 | 142.3 | 0.999 | 3.090 | 4.635 | 0.0016 | **hayır** |
+| CFRP | hasar ölçüsü | 200 | 0.05 | 0.1 | 296/500 | 58.23 | 1.002 | 1.539 | 2.308 | 0.0614 | **hayır** |
+| CFRP | hasar ölçüsü | 450 | 0.05 | 0.1 | 500/500 | 70.61 | 0.998 | 1.373 | 2.059 | 0.0282 | **hayır** |
+| GFRP | hasar ölçüsü | 450 | 0.005 | 0.1 | 1000/1000 | 432.8 | 0.998 | 2.103 | 3.154 | 0.0001 | **hayır** |
 
 ## 6. İki aşamalı ayrık Tsai-Wu: açılar dondurulmuş (Gün 7)
 
@@ -71,7 +72,16 @@ Aşama 1 = §5'teki n500 ayarı (hasar ölçüsü interpolasyonu, t_iters 450, T
 
 | malzeme | aşama | iterasyon | c [N·mm] | M/M* | S_max | SF·S_max | S_köşe | kritik (x, y) | sağlandı? |
 |---|---|---|---|---|---|---|---|---|---|
-| CFRP | 1 | 500 | 79.16 | 1.002 | 0.765 | 1.148 | 0.764 | (25.5, 42.5) | **hayır** |
-| CFRP | 2 | 400 | 84.56 | 0.999 | 0.693 | 1.039 | 0.693 | (39.5, 40.5) | **hayır** |
-| GFRP | 1 | 500 | 339.6 | 0.996 | 1.711 | 2.566 | 1.711 | (39.5, 39.5) | **hayır** |
-| GFRP | 2 | 400 | 390.5 | 0.999 | 1.611 | 2.416 | 1.611 | (40.5, 38.5) | **hayır** |
+| CFRP | 1 | 500 | 79.16 | 1.002 | 1.000 | 1.501 | 1.000 | (39.5, 40.5) | **hayır** |
+| CFRP | 2 | 400 | 84.56 | 0.999 | 0.903 | 1.354 | 0.903 | (39.5, 40.5) | **hayır** |
+| GFRP | 1 | 500 | 339.6 | 0.996 | 2.208 | 3.312 | 2.208 | (40.5, 39.5) | **hayır** |
+| GFRP | 2 | 400 | 390.5 | 0.999 | 2.041 | 3.062 | 2.041 | (40.5, 39.5) | **hayır** |
+
+## 7. Tsai-Wu, kısıt Gauss noktalarında (sürekli θ)
+
+Aynı ayarlar (§3), yalnızca `StressConfig.points = "gauss"`: kısıt P-normu her elemanın dört Gauss noktasındaki S'yi içerir. Tek tohum.
+
+| malzeme | iterasyon | c [N·mm] | M/M* | S_max | SF·S_max | S iç köşe | kritik (x, y) | sağlandı? |
+|---|---|---|---|---|---|---|---|---|
+| CFRP | 500 | 102.9 | 0.993 | 0.634 | 0.951 | 0.634 | (39.5, 40.5) | **evet** |
+| GFRP | 500 | 2773 | 0.999 | 13.550 | 20.325 | 10.802 | (53.5, 8.5) | **hayır** |

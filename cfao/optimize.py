@@ -159,6 +159,23 @@ def schedule(opt: OptimConfig, it: int) -> tuple[float, float]:
     return p, T
 
 
+def beta_at(opt: OptimConfig, it: int) -> float:
+    """Heaviside keskinliği β: beta_start'tan itibaren her beta_every iterasyonda 2 katı (1 → beta_max); 0 = kapalı."""
+    if opt.beta_max <= 0 or it < opt.beta_start:
+        return 0.0
+    return min(opt.beta_max, 2.0 ** ((it - opt.beta_start) // opt.beta_every))
+
+
+def continuation_done(opt: OptimConfig, it: int) -> bool:
+    """Tüm continuation çizelgeleri son değerinde mi? Yakınsama kontrolü ancak bundan sonra durdurabilir.
+    p → p_end, ayrık modda sıcaklık → t_end ve (varsa) Heaviside β → beta_max."""
+    p, _ = schedule(opt, it)
+    ok = p >= opt.p_end and (opt.angle_mode != "discrete" or it >= opt.t_iters)
+    if opt.beta_max > 0:
+        ok = ok and beta_at(opt, it) >= opt.beta_max
+    return ok
+
+
 def optimize(problem: Problem, material: LaminaMaterial, lam: LaminateConfig,
              net_cfg: NetworkConfig, opt: OptimConfig, verbose: bool = True,
              extra_loss=None, init_net: CFAONet | None = None,
@@ -194,7 +211,7 @@ def optimize(problem: Problem, material: LaminaMaterial, lam: LaminateConfig,
             adam = torch.optim.Adam(net.parameters(), lr=opt.lr * getattr(extra_loss, "lr_factor", 1.0))
         p, T = schedule(opt, it)
         if opt.beta_max > 0 and it >= opt.beta_start:
-            net.beta = min(opt.beta_max, 2.0 ** ((it - opt.beta_start) // opt.beta_every))
+            net.beta = beta_at(opt, it)
         rho, ang = net(x, T)
         if fixed_ang is not None:
             ang = fixed_ang
@@ -235,7 +252,7 @@ def optimize(problem: Problem, material: LaminaMaterial, lam: LaminateConfig,
 
         if it > 0:
             dc = abs(hist.compliance[-1] - hist.compliance[-2]) / hist.compliance[-1]
-            done_cont = p >= opt.p_end and (opt.angle_mode != "discrete" or it >= opt.t_iters)
+            done_cont = continuation_done(opt, it)
             ok = done_cont and dc < opt.tol_rel_change and abs(g.item()) < opt.tol_mass
             if extra_loss is not None and hasattr(extra_loss, "allows_stop"):
                 ok = ok and extra_loss.allows_stop(it)

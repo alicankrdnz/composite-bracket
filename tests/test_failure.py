@@ -199,3 +199,75 @@ def test_constraint_blocks_stop_until_active_and_satisfied():
     assert tw.allows_stop(200)
     tw.last_Gn = 1.5
     assert not tw.allows_stop(400)
+
+
+def test_center_point_is_blind_to_inplane_bending_mode():
+    """Q4 eğilme modu u_x ∝ ξη: merkezde ε = 0 (bu yüzden merkez okuma eğilmeyi görmez), Gauss noktalarında
+    |ε_x| eşit ve sıfırdan farklı, işaretler η ile değişir."""
+    ev, _, _ = setup_small()
+    xi = torch.tensor([-1.0, 1.0, 1.0, -1.0], dtype=D)
+    eta = torch.tensor([-1.0, -1.0, 1.0, 1.0], dtype=D)
+    ue = torch.zeros(8, dtype=D)
+    ue[0::2] = xi * eta * 1e-3                       # yalnız x yer değiştirmesi
+    assert torch.allclose(ev.basis.B_center @ ue, torch.zeros(3, dtype=D), atol=1e-15)
+    ex = torch.stack([B @ ue for B in ev.basis.B_gauss])[:, 0]
+    assert torch.all(ex.abs() > 1e-5) and torch.allclose(ex.abs(), ex.abs()[0].expand(4))
+    from cfao.element import GAUSS_POINTS
+    assert torch.all(torch.sign(ex) == torch.sign(GAUSS_POINTS[:, 1]))
+
+
+def test_gauss_reading_sees_bending_stress_in_slender_beam():
+    """Tek eleman kalınlıkta ince konsol, 0° CFRP: merkez nötr eksende (σ ≈ 0); Gauss noktaları eğilme
+    gerilmesini görür. Kök elemanda σ_x(Gauss) ile kiriş kuramı M·y_g/I aynı mertebede olmalı."""
+    from cfao.failure import strength_ratio_points
+    L, H, P = 40.0, 1.0, 1.0
+    prob = make_cantilever(40, 1, L, H, P, n_load_nodes=2)
+    ev = DesignEvaluator(prob, CFRP_T300_5208, LaminateConfig(n_max=1, t_ply=1.0), "fixed0")
+    rho = torch.ones(40, 1, dtype=D)
+    _, u = ev.compliance(rho, {}, 1.0)
+    F = tsai_wu_coefficients(ev.material)
+    S_c = strength_ratio_points(ev, u, rho, {}, 1.0, F, points="center")[..., 0]
+    S_g = strength_ratio_points(ev, u, rho, {}, 1.0, F, points="gauss").max(-1).values
+    assert torch.all(S_g >= S_c - 1e-12)
+    assert S_g.max() > 5 * S_c.max()
+    sig_g = max(layer_stress(ev, u, rho, {}, 1.0, g)[0, 0, 0].abs().item() for g in range(4))
+    x_g = 0.5 * (1 - 1 / math.sqrt(3))                # kök elemanın sol Gauss sütunu
+    sig_beam = P * (L - x_g) * (H / (2 * math.sqrt(3))) / (H ** 3 / 12)
+    assert 0.9 < sig_g / sig_beam < 1.05              # ölçülen 0.955 (2 eleman: 0.988, 4 eleman: 1.008)
+
+
+def test_gradcheck_tsai_wu_pnorm_gauss_points():
+    from cfao.failure import strength_ratio_points
+    ev, rho, ang = setup_small("continuous")
+    F = tsai_wu_coefficients(ev.material)
+
+    def G(rho, c, s):
+        a = {"c": c, "s": s}
+        Ke, _ = ev.stiffness(rho, a, 3.0)
+        u = ev.model.solve(Ke)
+        return p_norm(strength_ratio_points(ev, u, rho, a, 0.5, F, points="gauss"), 8.0)
+
+    inputs = (rho.requires_grad_(True), ang["c"].clone().requires_grad_(True), ang["s"].clone().requires_grad_(True))
+    assert torch.autograd.gradcheck(G, inputs, eps=1e-6, atol=1e-6, rtol=1e-5)
+
+
+def test_discrete_stress_uses_same_weight_power_as_stiffness():
+    """Ayrık mod: gerilme karışımı rijitlikteki gibi w^p_w ile; p_w = 1 eski davranışla aynı."""
+    from cfao.failure import element_strain
+    ev, rho, ang = setup_small("discrete")
+    u = torch.randn(ev.problem.mesh.n_dof, generator=torch.Generator().manual_seed(1), dtype=D) * 1e-3
+    th = ev.cand_rad
+    sig_i = strain_to_material(element_strain(ev, u), torch.cos(2 * th)[None], torch.sin(2 * th)[None]) \
+        @ reduced_stiffness(ev.material).T
+    for p_w in (1.0, 2.0):
+        ref = rho[..., None] ** 0.5 * torch.einsum("eki,eia->eka", ang["w"] ** p_w, sig_i)
+        assert torch.allclose(layer_stress(ev, u, rho, ang, 0.5, p_w=p_w), ref)
+
+
+def test_failure_report_gauss_not_below_center():
+    from cfao.failure import failure_report
+    ev, rho, ang = setup_small("continuous")
+    rb = (rho > 0.5).to(D)
+    _, u = ev.compliance(rb, ang, 1.0)
+    out, _ = failure_report(ev, rb, ang, u)
+    assert out["nokta"] == "gauss" and out["S_max"] >= out["S_max_merkez"] - 1e-12

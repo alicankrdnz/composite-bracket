@@ -84,6 +84,9 @@ class RectQ4Basis:
         self.K_basis = torch.stack(basis)
         self.B_center, _ = q4_b_at(xy, 0.0, 0.0)
         self.B_center = self.B_center[0]
+        # 2×2 Gauss noktalarında B (4, 3, 8). Merkezde düzlem içi eğilme modunun şekil değişimi sıfırdır
+        # (ε_x ∝ η terimi ξ = η = 0'da kaybolur); ince çubuklarda gerilme bu yüzden Gauss noktalarında okunur.
+        self.B_gauss = torch.stack([q4_b_at(xy, xi, eta)[0][0] for xi, eta in GAUSS_POINTS.tolist()])
 
     def stiffness(self, A: torch.Tensor) -> torch.Tensor:
         """A (ne, 3, 3) veya (3, 3) → K_e (ne, 8, 8) ya da (8, 8). Autograd uyumlu."""

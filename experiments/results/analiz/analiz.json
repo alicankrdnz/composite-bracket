@@ -9,9 +9,9 @@
     66.50289245621
    ],
    "SF_S": [
-    1.5716337202246,
-    1.6665944584550645,
-    1.8643217800064429
+    1.806217236438301,
+    1.7822144316014181,
+    2.099137054665044
    ]
   },
   {
@@ -23,9 +23,9 @@
     231.58109674494847
    ],
    "SF_S": [
-    3.9072035126282225,
-    5.422184136158027,
-    3.5523397519375015
+    4.887290349663624,
+    6.711750282636414,
+    4.910310488192215
    ]
   },
   {
@@ -37,9 +37,9 @@
     58.505611483124454
    ],
    "SF_S": [
-    2.5641913311285602,
-    2.4436438780811964,
-    2.747607634394022
+    3.0292395061659354,
+    2.601980996220588,
+    3.48551813169159
    ]
   },
   {
@@ -51,9 +51,9 @@
     263.27851671620033
    ],
    "SF_S": [
-    5.02512485640864,
-    5.855726049144661,
-    9.480721385032494
+    5.501049740134297,
+    7.447923997868793,
+    10.970370335051191
    ]
   },
   {
@@ -81,9 +81,9 @@
     416.37930155402023
    ],
    "SF_S": [
-    8.598081169493138,
-    6.769657440484596,
-    7.232772619156764
+    10.586050641108175,
+    8.321767903139971,
+    8.888206646280102
    ]
   },
   {
@@ -95,9 +95,9 @@
     744.8961153234907
    ],
    "SF_S": [
-    13.589690870164564,
-    13.027960770947097,
-    11.482266009185212
+    16.276042086478107,
+    16.161360775329786,
+    14.060623267074774
    ]
   },
   {
@@ -107,7 +107,7 @@
     73.69541227921803
    ],
    "SF_S": [
-    0.986398126884199
+    1.459098045553122
    ]
   },
   {
@@ -117,7 +117,7 @@
     572.4699540975729
    ],
    "SF_S": [
-    2.756601582316012
+    4.671092300670875
    ]
   },
   {
@@ -127,7 +127,7 @@
     461.9746286704906
    ],
    "SF_S": [
-    13.529537338933501
+    16.763589541216273
    ]
   },
   {
@@ -137,7 +137,7 @@
     4120.893543967327
    ],
    "SF_S": [
-    56.138751404639194
+    77.8393890189985
    ]
   },
   {
@@ -147,7 +147,7 @@
     84.56372840210315
    ],
    "SF_S": [
-    1.0392424202286814
+    1.3542904904481867
    ]
   },
   {
@@ -157,7 +157,7 @@
     390.484882506945
    ],
    "SF_S": [
-    2.4164021401580738
+    3.061708271801791
    ]
   }
  ],
@@ -736,12 +736,12 @@
    "malzeme": "cfrp",
    "durum": "sürekli θ",
    "c": 61.08508798994653,
-   "SF_S": 1.5716337202246,
+   "SF_S": 1.806217236438301,
    "bosluk_orani": 0.26609375,
    "kati_parca_sayisi": 1,
    "ada_payi": 0.0,
    "bosluk_bolgesi_sayisi": 10,
-   "arayuz_uzunlugu_mm": 532.0,
+   "arayuz_uzunlugu_mm": 412.0,
    "ort_katman": 1.092825207579306,
    "katman_dagilimi": [
     0.9071747924206941,
@@ -755,12 +755,12 @@
    "malzeme": "cfrp",
    "durum": "ayrık θ",
    "c": 59.261389582469775,
-   "SF_S": 2.5641913311285602,
+   "SF_S": 3.0292395061659354,
    "bosluk_orani": 0.44515625,
    "kati_parca_sayisi": 1,
    "ada_payi": 0.0,
    "bosluk_bolgesi_sayisi": 8,
-   "arayuz_uzunlugu_mm": 633.0,
+   "arayuz_uzunlugu_mm": 513.0,
    "ort_katman": 1.4421289777527457,
    "katman_dagilimi": [
     0.7840045057730217,
@@ -779,7 +779,7 @@
    "kati_parca_sayisi": 1,
    "ada_payi": 0.0,
    "bosluk_bolgesi_sayisi": 9,
-   "arayuz_uzunlugu_mm": 606.0,
+   "arayuz_uzunlugu_mm": 486.0,
    "ort_katman": 1.3605424089337943,
    "katman_dagilimi": [
     0.8798191970220686,
@@ -793,12 +793,12 @@
    "malzeme": "cfrp",
    "durum": "sabit 0°",
    "c": 421.8905530661539,
-   "SF_S": 8.598081169493138,
+   "SF_S": 10.586050641108175,
    "bosluk_orani": 0.4746875,
    "kati_parca_sayisi": 1,
    "ada_payi": 0.0,
    "bosluk_bolgesi_sayisi": 10,
-   "arayuz_uzunlugu_mm": 507.0,
+   "arayuz_uzunlugu_mm": 387.0,
    "ort_katman": 1.5077334919690661,
    "katman_dagilimi": [
     0.830755502676978,
@@ -812,12 +812,12 @@
    "malzeme": "cfrp",
    "durum": "sürekli θ + TW",
    "c": 73.69541227921803,
-   "SF_S": 0.986398126884199,
+   "SF_S": 1.459098045553122,
    "bosluk_orani": 0.28515625,
    "kati_parca_sayisi": 6,
    "ada_payi": 0.0017486338797814138,
    "bosluk_bolgesi_sayisi": 11,
-   "arayuz_uzunlugu_mm": 629.0,
+   "arayuz_uzunlugu_mm": 509.0,
    "ort_katman": 1.1121311475409836,
    "katman_dagilimi": [
     0.8878688524590164,
@@ -831,12 +831,12 @@
    "malzeme": "cfrp",
    "durum": "ayrık θ + TW (iki aşama)",
    "c": 84.56372840210315,
-   "SF_S": 1.0392424202286814,
+   "SF_S": 1.3542904904481867,
    "bosluk_orani": 0.44671875,
    "kati_parca_sayisi": 2,
    "ada_payi": 0.0005648121999435318,
    "bosluk_bolgesi_sayisi": 14,
-   "arayuz_uzunlugu_mm": 681.0,
+   "arayuz_uzunlugu_mm": 562.0,
    "ort_katman": 1.444789607455521,
    "katman_dagilimi": [
     0.7972324202202767,
@@ -850,12 +850,12 @@
    "malzeme": "gfrp",
    "durum": "sürekli θ",
    "c": 280.51970628841076,
-   "SF_S": 3.9072035126282225,
+   "SF_S": 4.887290349663624,
    "bosluk_orani": 0.33,
    "kati_parca_sayisi": 1,
    "ada_payi": 0.0,
    "bosluk_bolgesi_sayisi": 8,
-   "arayuz_uzunlugu_mm": 588.0,
+   "arayuz_uzunlugu_mm": 468.0,
    "ort_katman": 1.0552705223880596,
    "katman_dagilimi": [
     0.9808768656716418,
@@ -869,12 +869,12 @@
    "malzeme": "gfrp",
    "durum": "ayrık θ",
    "c": 255.1585701188847,
-   "SF_S": 5.02512485640864,
+   "SF_S": 5.501049740134297,
    "bosluk_orani": 0.45375,
    "kati_parca_sayisi": 2,
    "ada_payi": 0.0017162471395880674,
    "bosluk_bolgesi_sayisi": 9,
-   "arayuz_uzunlugu_mm": 635.0,
+   "arayuz_uzunlugu_mm": 525.0,
    "ort_katman": 1.294050343249428,
    "katman_dagilimi": [
     0.852974828375286,
@@ -893,7 +893,7 @@
    "kati_parca_sayisi": 1,
    "ada_payi": 0.0,
    "bosluk_bolgesi_sayisi": 9,
-   "arayuz_uzunlugu_mm": 642.0,
+   "arayuz_uzunlugu_mm": 522.0,
    "ort_katman": 1.2938144329896908,
    "katman_dagilimi": [
     0.9020618556701031,
@@ -907,12 +907,12 @@
    "malzeme": "gfrp",
    "durum": "sabit 0°",
    "c": 789.3025090599963,
-   "SF_S": 13.589690870164564,
+   "SF_S": 16.276042086478107,
    "bosluk_orani": 0.4559375,
    "kati_parca_sayisi": 1,
    "ada_payi": 0.0,
    "bosluk_bolgesi_sayisi": 18,
-   "arayuz_uzunlugu_mm": 749.0,
+   "arayuz_uzunlugu_mm": 652.0,
    "ort_katman": 1.2937966685812752,
    "katman_dagilimi": [
     0.902067777139575,
@@ -926,12 +926,12 @@
    "malzeme": "gfrp",
    "durum": "sürekli θ + TW",
    "c": 572.4699540975729,
-   "SF_S": 2.756601582316012,
+   "SF_S": 4.671092300670875,
    "bosluk_orani": 0.31859375,
    "kati_parca_sayisi": 13,
    "ada_payi": 0.0304975922953451,
    "bosluk_bolgesi_sayisi": 41,
-   "arayuz_uzunlugu_mm": 1352.0,
+   "arayuz_uzunlugu_mm": 1239.0,
    "ort_katman": 1.0348543911946801,
    "katman_dagilimi": [
     0.9651456088053199,
@@ -945,12 +945,12 @@
    "malzeme": "gfrp",
    "durum": "ayrık θ + TW (iki aşama)",
    "c": 390.484882506945,
-   "SF_S": 2.4164021401580738,
+   "SF_S": 3.061708271801791,
    "bosluk_orani": 0.4290625,
    "kati_parca_sayisi": 7,
    "ada_payi": 0.003831417624521105,
    "bosluk_bolgesi_sayisi": 16,
-   "arayuz_uzunlugu_mm": 719.0,
+   "arayuz_uzunlugu_mm": 605.0,
    "ort_katman": 1.237000547345375,
    "katman_dagilimi": [
     0.9006568144499179,
@@ -967,7 +967,7 @@
    "tohum": 0,
    "c": 51.93670778997211,
    "gri_keskin_fark_yuzde": -1.2534530481368544,
-   "arayuz_uzunlugu_mm": 484.0,
+   "arayuz_uzunlugu_mm": 364.0,
    "kati_parca_sayisi": 1,
    "bosluk_bolgesi_sayisi": 5
   },
@@ -976,7 +976,7 @@
    "tohum": 1,
    "c": 49.05441085658129,
    "gri_keskin_fark_yuzde": -2.041970470047627,
-   "arayuz_uzunlugu_mm": 495.0,
+   "arayuz_uzunlugu_mm": 375.0,
    "kati_parca_sayisi": 1,
    "bosluk_bolgesi_sayisi": 6
   },
@@ -985,7 +985,7 @@
    "tohum": 2,
    "c": 48.63867318641849,
    "gri_keskin_fark_yuzde": -1.9615079438027316,
-   "arayuz_uzunlugu_mm": 570.0,
+   "arayuz_uzunlugu_mm": 450.0,
    "kati_parca_sayisi": 1,
    "bosluk_bolgesi_sayisi": 6
   },
@@ -994,7 +994,7 @@
    "tohum": 0,
    "c": 49.9952500138581,
    "gri_keskin_fark_yuzde": -1.0030150013516037,
-   "arayuz_uzunlugu_mm": 645.0,
+   "arayuz_uzunlugu_mm": 525.0,
    "kati_parca_sayisi": 1,
    "bosluk_bolgesi_sayisi": 8
   },
@@ -1003,7 +1003,7 @@
    "tohum": 1,
    "c": 47.66888393588892,
    "gri_keskin_fark_yuzde": -1.257048463880095,
-   "arayuz_uzunlugu_mm": 715.0,
+   "arayuz_uzunlugu_mm": 595.0,
    "kati_parca_sayisi": 1,
    "bosluk_bolgesi_sayisi": 8
   },
@@ -1012,7 +1012,7 @@
    "tohum": 2,
    "c": 60.693004918942194,
    "gri_keskin_fark_yuzde": -0.8610312717245328,
-   "arayuz_uzunlugu_mm": 611.0,
+   "arayuz_uzunlugu_mm": 491.0,
    "kati_parca_sayisi": 1,
    "bosluk_bolgesi_sayisi": 8
   },
@@ -1021,7 +1021,7 @@
    "tohum": 0,
    "c": 61.08508798994653,
    "gri_keskin_fark_yuzde": -0.8559187218494468,
-   "arayuz_uzunlugu_mm": 532.0,
+   "arayuz_uzunlugu_mm": 412.0,
    "kati_parca_sayisi": 1,
    "bosluk_bolgesi_sayisi": 10
   },
@@ -1030,7 +1030,7 @@
    "tohum": 1,
    "c": 52.3304354528755,
    "gri_keskin_fark_yuzde": -0.29199211037120865,
-   "arayuz_uzunlugu_mm": 802.0,
+   "arayuz_uzunlugu_mm": 701.0,
    "kati_parca_sayisi": 1,
    "bosluk_bolgesi_sayisi": 12
   },
@@ -1039,7 +1039,7 @@
    "tohum": 2,
    "c": 66.50289245621,
    "gri_keskin_fark_yuzde": -0.5729647370462998,
-   "arayuz_uzunlugu_mm": 513.0,
+   "arayuz_uzunlugu_mm": 393.0,
    "kati_parca_sayisi": 1,
    "bosluk_bolgesi_sayisi": 7
   },
@@ -1048,7 +1048,7 @@
    "tohum": 0,
    "c": 75.40637492705584,
    "gri_keskin_fark_yuzde": -0.3701832457673304,
-   "arayuz_uzunlugu_mm": 1369.0,
+   "arayuz_uzunlugu_mm": 1251.0,
    "kati_parca_sayisi": 12,
    "bosluk_bolgesi_sayisi": 97
   },
@@ -1057,7 +1057,7 @@
    "tohum": 1,
    "c": 86.69010931023236,
    "gri_keskin_fark_yuzde": -0.5797779618754162,
-   "arayuz_uzunlugu_mm": 1607.0,
+   "arayuz_uzunlugu_mm": 1493.0,
    "kati_parca_sayisi": 11,
    "bosluk_bolgesi_sayisi": 132
   },
@@ -1066,7 +1066,7 @@
    "tohum": 2,
    "c": 83.39068220658824,
    "gri_keskin_fark_yuzde": -0.37077268596376056,
-   "arayuz_uzunlugu_mm": 1255.0,
+   "arayuz_uzunlugu_mm": 1137.0,
    "kati_parca_sayisi": 4,
    "bosluk_bolgesi_sayisi": 44
   },
@@ -1075,7 +1075,7 @@
    "tohum": 0,
    "c": 100.31678994973399,
    "gri_keskin_fark_yuzde": -0.4748389433933409,
-   "arayuz_uzunlugu_mm": 3765.0,
+   "arayuz_uzunlugu_mm": 3654.0,
    "kati_parca_sayisi": 174,
    "bosluk_bolgesi_sayisi": 727
   },
@@ -1084,7 +1084,7 @@
    "tohum": 1,
    "c": 100.34213604079595,
    "gri_keskin_fark_yuzde": 1.2884952078919598,
-   "arayuz_uzunlugu_mm": 4689.0,
+   "arayuz_uzunlugu_mm": 4576.0,
    "kati_parca_sayisi": 190,
    "bosluk_bolgesi_sayisi": 937
   },
@@ -1093,7 +1093,7 @@
    "tohum": 2,
    "c": 115.76425706973576,
    "gri_keskin_fark_yuzde": -0.05251828855419305,
-   "arayuz_uzunlugu_mm": 3753.0,
+   "arayuz_uzunlugu_mm": 3638.0,
    "kati_parca_sayisi": 76,
    "bosluk_bolgesi_sayisi": 678
   }
@@ -1103,46 +1103,69 @@
    {
     "h_mm": 1.0,
     "c": 61.08508798994653,
-    "S_max": 1.0477558134830667,
-    "S_kose_10mm": 0.9373333090130012,
-    "S_max_kose_disi": 1.0477558134830667
+    "S_max": 1.2041448242922006,
+    "S_kose_10mm": 1.1573098900873493,
+    "S_max_kose_disi": 1.2041448242922006
    },
    {
     "h_mm": 0.5,
     "c": 61.97657017422813,
-    "S_max": 1.3500660920486949,
-    "S_kose_10mm": 1.1536796092637636,
-    "S_max_kose_disi": 1.3500660920486949
+    "S_max": 1.5708778588227617,
+    "S_kose_10mm": 1.430508152624105,
+    "S_max_kose_disi": 1.5708778588227617
    },
    {
     "h_mm": 0.25,
     "c": 62.405867938567766,
-    "S_max": 1.6941947894233322,
-    "S_kose_10mm": 1.5634294893414875,
-    "S_max_kose_disi": 1.6941947894233322
+    "S_max": 1.998838818086661,
+    "S_kose_10mm": 1.998838818086661,
+    "S_max_kose_disi": 1.9860790694640094
    }
   ],
-  "CFRP sürekli θ + Tsai-Wu": [
+  "CFRP sürekli θ + Tsai-Wu (kısıt merkezde)": [
    {
     "h_mm": 1.0,
     "c": 73.69541227921803,
-    "S_max": 0.6575987512561327,
-    "S_kose_10mm": 0.654287651105778,
-    "S_max_kose_disi": 0.6575987512561327
+    "S_max": 0.972732030368748,
+    "S_kose_10mm": 0.972732030368748,
+    "S_max_kose_disi": 0.8217776980297369
    },
    {
     "h_mm": 0.5,
     "c": 74.68933088318141,
-    "S_max": 0.9493363069348386,
-    "S_kose_10mm": 0.9493363069348386,
-    "S_max_kose_disi": 0.8273565765961337
+    "S_max": 1.388943016256009,
+    "S_kose_10mm": 1.388943016256009,
+    "S_max_kose_disi": 1.037105483273931
    },
    {
     "h_mm": 0.25,
     "c": 75.15875358685193,
-    "S_max": 1.3068859371531407,
-    "S_kose_10mm": 1.3068859371531407,
-    "S_max_kose_disi": 1.0275635740452382
+    "S_max": 1.9982231880387757,
+    "S_kose_10mm": 1.9982231880387757,
+    "S_max_kose_disi": 1.282645101021529
+   }
+  ],
+  "CFRP sürekli θ + Tsai-Wu (kısıt Gauss'ta)": [
+   {
+    "h_mm": 1.0,
+    "c": 102.9182358558449,
+    "S_max": 0.6336755851239113,
+    "S_kose_10mm": 0.6336755851239113,
+    "S_max_kose_disi": 0.5879298163559401
+   },
+   {
+    "h_mm": 0.5,
+    "c": 105.70026566268203,
+    "S_max": 1.0192533337794858,
+    "S_kose_10mm": 1.0192533337794858,
+    "S_max_kose_disi": 0.8863365454346965
+   },
+   {
+    "h_mm": 0.25,
+    "c": 107.05839012124926,
+    "S_max": 1.7093575774511733,
+    "S_kose_10mm": 1.7093575774511733,
+    "S_max_kose_disi": 1.3949382964329113
    }
   ]
  }

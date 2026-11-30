@@ -62,6 +62,24 @@ def dondurulmus_table():
     return L
 
 
+def gauss_table():
+    """Kısıtın da 2×2 Gauss noktalarında okunduğu yeniden koşular (run_tsaiwu_gauss.py)."""
+    rows = [load(f"tsaiwu_gauss/{m}_ozet.json") for m in MATERIALS
+            if (R / "tsaiwu_gauss" / f"{m}_ozet.json").exists()]
+    if not rows:
+        return []
+    L = ["", "## 7. Tsai-Wu, kısıt Gauss noktalarında (sürekli θ)", "",
+         "Aynı ayarlar (§3), yalnızca `StressConfig.points = \"gauss\"`: kısıt P-normu her elemanın dört Gauss "
+         "noktasındaki S'yi içerir. Tek tohum.", "",
+         "| malzeme | iterasyon | c [N·mm] | M/M* | S_max | SF·S_max | S iç köşe | kritik (x, y) | sağlandı? |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        L.append(f"| {r['malzeme'].upper()} | {r['iter']} | {r['c_keskin']:.4g} | {r['M_keskin/M*']:.3f} | "
+                 f"{r['S_max']:.3f} | {r['SF*S_max']:.3f} | {r['S_kose']:.3f} | ({r['kritik_x']:g}, {r['kritik_y']:g}) | "
+                 f"**{'evet' if r['SF*S_max'] <= 1 else 'hayır'}** |")
+    return L
+
+
 def main():
     cfg = ProjectConfig()
     day4 = load("day4/ozet.json")
@@ -113,28 +131,35 @@ def main():
           f"Kısıt: SF·S ≤ 1, SF = {cfg.stress.safety_factor}, S = 1/R (güç oranı; S ≤ 1 ⇔ FI ≤ 1). "
           f"Yük düğümlerine {cfg.stress.exclude_load_radius:g} mm'den yakın elemanlar hariç (ayrıca raporlanır). "
           f"İç köşe bölgesi: (40, 40) çevresinde r < {cfg.stress.corner_radius:g} mm.", "",
-          "| malzeme | mod | kısıt | c [N·mm] | M/M* | S_max | SF·S_max | FI_max | S iç köşe | kritik (x, y) | S (yük bölgesi dahil) | sağlandı? |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| malzeme | mod | kısıt | c [N·mm] | M/M* | S_max | SF·S_max | SF·S (merkez, eski) | FI_max | S iç köşe | kritik (x, y) | S (yük bölgesi dahil) | sağlandı? |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in tw:
         key = (r["malzeme"], r["mod"])
         if key in before:
             o = before[key]
             L.append(f"| {r['malzeme'].upper()} | {MODE_TR[r['mod']]} | yok (Gün 4, tohum 0) | {o['c_keskin']:.4g} | ≈1 | "
-                     f"{o['S_max']:.3f} | {o['SF*S_max']:.3f} | {o['FI_max']:.3f} | {o['S_kose']:.3f} | "
+                     f"{o['S_max']:.3f} | {o['SF*S_max']:.3f} | {o.get('SF*S_max_merkez', float('nan')):.3f} | "
+                     f"{o['FI_max']:.3f} | {o['S_kose']:.3f} | "
                      f"({o['kritik_x']:g}, {o['kritik_y']:g}) | — | {'evet' if o['SF*S_max'] <= 1 else 'hayır'} |")
         L.append(f"| {r['malzeme'].upper()} | {MODE_TR[r['mod']]} | **Tsai-Wu** | {r['c_keskin']:.4g} | {r['M_keskin/M*']:.3f} | "
-                 f"{r['S_max']:.3f} | {r['SF*S_max']:.3f} | {r['FI_max']:.3f} | {r['S_kose']:.3f} | "
+                 f"{r['S_max']:.3f} | {r['SF*S_max']:.3f} | {r.get('SF*S_max_merkez', float('nan')):.3f} | "
+                 f"{r['FI_max']:.3f} | {r['S_kose']:.3f} | "
                  f"({r['kritik_x']:g}, {r['kritik_y']:g}) | {r['S_max_yuk_bolgesi_dahil']:.3f} | "
                  f"**{'evet' if r['kisit_saglandi'] else 'HAYIR'}** |")
     L += ["", "## 4. Notlar", "",
           "- Yorumlar ve sınırlamalar docs/RAPOR.md'dedir; bu dosya yalnızca sayıları listeler.",
           "- Tsai-Wu kısıtlı koşular tek tohumludur (tohum 0). 'Ayrık + Tsai-Wu' satırı tek aşamalı yöntemdir "
           "(hasar ölçüsü interpolasyonu, t_iters 200, lr çarpanı 1); iki aşamalı yöntem §6'da.",
-          "- S değerleri h = 1 mm mesh'te eleman merkezinde hesaplanır. İç köşe ve basamaklı sınırlar "
-          "nedeniyle mesh inceldikçe büyürler (RAPOR §6, Şekil I); mesh'ten bağımsız değildir.",
+          "- S değerleri h = 1 mm mesh'te, 2×2 Gauss noktalarının en büyüğüdür (gauss_yeniden_analiz.py). "
+          "Bu bölümdeki koşular optimizasyon sırasında kısıtı eleman merkezinde okudu; merkez, tek eleman "
+          "inceliğindeki çubuklarda eğilme gerilmesini görmez. Eski merkez değerleri ayrı sütunda. Kısıtın da "
+          "Gauss noktalarında okunduğu yeniden koşular §7'de.",
+          "- İç köşe ve basamaklı sınırlar nedeniyle S mesh inceldikçe büyür (RAPOR §7.1, Şekil I); "
+          "mesh'ten bağımsız değildir.",
           "- Eşikleme (ρ > 0.5) kütleyi en fazla ~%1 değiştiriyor (M/M* sütunu)."]
     L += ayrik_tw_table()
     L += dondurulmus_table()
+    L += gauss_table()
     (ROOT / "docs" / "SONUCLAR.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 

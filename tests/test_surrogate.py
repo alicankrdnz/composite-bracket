@@ -184,3 +184,11 @@ def test_refine_design_preserves_geometry_mass_and_target():
     # yük toplamı ve yük kenar parçası korunur
     f, ff = ev.problem.force, evf.problem.force
     assert abs(float(f.sum()) - float(ff.sum())) < 1e-9
+
+
+def test_logc_loss_equals_standardized_mse():
+    """loss_fn'deki ((ŷ − y)/σ)² terimi, iki tarafı da (· − μ)/σ ile standartlaştırılmış MSE ile aynıdır."""
+    g = torch.Generator().manual_seed(0)
+    y, yh = torch.randn(50, generator=g, dtype=torch.float64) + 4, torch.randn(50, generator=g, dtype=torch.float64) + 4
+    mu, sd = y.mean(), y.std()
+    assert torch.allclose(((yh - y) / sd) ** 2, ((yh - mu) / sd - (y - mu) / sd) ** 2)

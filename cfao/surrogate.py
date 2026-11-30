@@ -118,7 +118,9 @@ class CNNSurrogate(_Heads):
 
 def loss_fn(model, ds: Dataset, idx, cfg: SurrogateConfig, logc_stats):
     rho, cs, logc = model(ds.u[idx])
-    mu, sd = logc_stats
+    # Standartlaştırılmış MSE: ((ŷ − μ)/σ − (y − μ)/σ)² = ((ŷ − y)/σ)²; μ farkta sadeleşir, yalnız σ gerekir.
+    # (Başlangıç kaybının büyük olması μ'den değil, log c başlığının 0 civarından başlamasındandır.)
+    _, sd = logc_stats
     w = ds.rho[idx].repeat(1, 2, 1, 1)
     l_rho = ((rho - ds.rho[idx]) ** 2).mean()
     l_ang = (w * (cs - ds.cs[idx]) ** 2).sum() / w.sum().clamp_min(1e-12)
@@ -298,7 +300,7 @@ def physics_finetune(model, ds: Dataset, tr, va, pc, sc: SurrogateConfig, logc_s
     c_ref = {int(i): ds.meta[i]["c_keskin"] for i in list(tr) + list(va)}
     opt = torch.optim.Adam(model.parameters(), lr=pc.lr)
     g = np.random.default_rng(pc.seed)
-    mu, sd = logc_stats
+    _, sd = logc_stats  # μ farkta sadeleşir (loss_fn'deki not)
     hist = {"fizik": [], "dogrulama_medyan": [float(np.median(sharp_ratio(model, ds, va, cache, c_ref)))]}
     best, best_state, wait = hist["dogrulama_medyan"][0], copy.deepcopy(model.state_dict()), 0
     if verbose:
